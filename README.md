@@ -20,8 +20,8 @@ To notice that, the project is based on _pytest_ for testing.
 ```sh
 git clone git@github.com:imt-mobisyst/tiled-land.git
 cd tiled-land
+pip install -e .
 pytest -k "not long" # to shunt time consuming tests
-pip install .
 ```
 
 The `demo` directory includes simple examples for _TiledLand_.

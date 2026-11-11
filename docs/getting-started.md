@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-The project declares Python **3.10 or later**. Its dependencies are `hacka`, `pyyaml`, `pycairo`, and `msgpack`. Cairo is notably used to produce PNG images; its installation may require system libraries depending on the machine.
+The project declares Python **3.10 or later**. Its dependencies are `hacka`, `pyyaml`, and `pycairo`. Cairo is notably used to produce PNG images; its installation may require system libraries depending on the machine.
 
 From the root of the repository:
 

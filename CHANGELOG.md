@@ -4,10 +4,14 @@ Following [KeepAChangeLog](https://keepachangelog.com/) principles.
 
 Type of changes: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed** and **Security** to marck vulnerabilities. 
 
-## [0.2.1] - 2026-10-02
+## [0.2.1] - 2026-11-11
+
+### Changed
+- Updated installation and build documentation to reflect `flit_core` usage.
+- Refined dependency list (removed `msgpack` from core requirements).
+- Updated development and test command guidelines.
 
 ### Added
-
 - Changelog file
 
 ## [0.2.0] - 2026-10-02

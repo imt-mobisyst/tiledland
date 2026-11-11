@@ -17,7 +17,6 @@
 From the root of the repository, after project installation:
 
 ```sh
-python -m pip install pytest
 python -m pytest -q -k 'not long'
 python -m pytest -q tests/06-regressions
 ```
