@@ -1,7 +1,5 @@
-import math, hacka
-from . import geometry, artist
-from .geometry import Point, Convex
-from .shaped import AbsShaped, Shaped
+from . import geometry
+from .shaped import Shaped
 
 class Tile(Shaped):
     # Initialization / Destruction:
@@ -104,7 +102,7 @@ class Tile(Shaped):
     # to String
     def str(self): 
         # Myself :
-        s= super(Tile, self).str()
+        s= super().str()
         s+= " adjs"+ str(self._adjacencies)
         s+= f" units({ len(self.units()) })"
         return s

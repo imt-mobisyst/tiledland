@@ -79,7 +79,8 @@ class Land():
         return self._map.tile(iTile)
 
     # Construction:
-    def appendAgent(self, agent, tileIds= [], units= [] ):
+    def appendAgent(self, agent, tileIds= [], units= []):
+
         if not type(tileIds) is list :
             tileIds= [tileIds]
             units= [units]
@@ -107,7 +108,6 @@ class Land():
     # Agent action execution :
     def actAgentMove(self, iAgent, iUnit, clockDir):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        body= self._map.unit(iTile, index)
         self._map.tileClockOrientUnit( iTile, index, clockDir )
         newTile, newIndex= self._map.tileClockMoveUnit( iTile, index, clockDir )
         self.interface(iAgent).setSelector(iUnit, newTile, newIndex)
@@ -115,19 +115,16 @@ class Land():
 
     def actAgentOrient(self, iAgent, iUnit, clockDir):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        body= self._map.unit(iTile, index)
         out= self._map.tileClockOrientUnit( iTile, index, clockDir )
         return out
     
     def actAgentRotateLeft(self, iAgent, iUnit, nbClockAngles= 1):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        body= self._map.unit(iTile, index)
         out= self._map.tileRotateUnitLeft( iTile, index, CLOCK_ANGLE*nbClockAngles )
         return out
     
     def actAgentRotateRight(self, iAgent, iUnit, nbClockAngles= 1):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        body= self._map.unit(iTile, index)
         out= self._map.tileRotateUnitLeft( iTile, index, -CLOCK_ANGLE*nbClockAngles )
         return out
     

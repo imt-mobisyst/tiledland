@@ -1,6 +1,5 @@
 import math
-from .geometry import radian, Point, Box, Convex
-from . import artist
+from .geometry import Box, Convex, Point
 
 #_defaultOutline= Convex().initRegular(1.0, 3)
 _defaultOutline= Convex().initSquare(1.0)
@@ -75,11 +74,11 @@ class AbsShaped :
     # test : 
     def isValidShaped(self):
         try:
-            xy= self.position()
-            theta= self.orientation()
-            box= self.box()
-            r= self.radius()
-            conv= self.shape()
+            self.position()
+            self.orientation()
+            self.box()
+            self.radius()
+            self.shape()
         except:
             return False
         return True

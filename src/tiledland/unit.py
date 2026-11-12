@@ -1,17 +1,18 @@
-import math
-from .geometry import radian, Point, Convex
+from .geometry import Convex, Point, radian
 from .shaped import AbsShaped
 
 class Unit(AbsShaped) :
     # Initialization / Destruction:
     def __init__(self,
-            outline= None, position= Point(), orientation=0.0,
+            outline= None, position= None, orientation=0.0,
             category=0, owner=0, index=0, name="Unit"):
         super().__init__(category, owner, index, name)
         if outline is None :
             outline= Convex().initSquare(1.0)
+        if position is None :
+            position= Point()
         self._outline= outline
-        self._position= position.copy()
+        self._position= position
         self._orientation= radian(orientation)
         
     def copy(self):
@@ -74,7 +75,6 @@ def listOfDefaultUnits(numberOfUnits= 8, unitSize= 0.8):
         Unit( Convex().initArrowTip(unitSize), name= names[i] )
         for i in range(numberOfUnits)
     ]
-    return self
 
 def listOfArrowTipUnits(arrowtipSizes, arrowtipAngles= None, names= None):
     s= len(arrowtipSizes)

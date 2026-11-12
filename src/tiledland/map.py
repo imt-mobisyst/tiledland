@@ -1,14 +1,13 @@
 import math
 
-from .geometry import Point, Box, Convex
-from .unit import Unit
+from .geometry import Box, Convex, Point
 from .tile import Tile
 
 CLOCK_ANGLE= math.pi/6
 CLOCK_START= math.pi/2
-CLOCK_ANGLES= [ CLOCK_START - i*CLOCK_ANGLE for i in range(0,9) ] + [math.pi - i*CLOCK_ANGLE for i in range(0,4) ]
+CLOCK_ANGLES= [ CLOCK_START - i*CLOCK_ANGLE for i in range(9) ] + [math.pi - i*CLOCK_ANGLE for i in range(4) ]
 
-class Map():
+class Map:
     def __init__(self, epsilon= 0.01):
         assert( type(epsilon) == float )
         super().__init__()
@@ -463,8 +462,8 @@ class Map():
     def writeOn( self, artist, text):
         if text == "" :
             return self
-        minx, miny= self.box().leftFloor().asTuple()
-        maxx, maxy= self.box().rightCeiling().asTuple()
+        minx, _= self.box().leftFloor().asTuple()
+        _, maxy= self.box().rightCeiling().asTuple()
         artist.write( minx, maxy, text, 0 )
         return self
 
