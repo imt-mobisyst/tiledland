@@ -7,12 +7,15 @@ Type of changes: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed** 
 ## [0.2.1] - 2026-11-11
 
 ### Changed
+- Replaced `Entity`/`Mobile` classes with `Unit` (`AbsShaped` subclass), built from an outline, position and orientation.
+- Rendering responsibility moved out of tiledland elements: `render`/`renderOn` methods removed from elements; the `Artist` now knows how to draw tiles and units.
 - Updated installation and build documentation to reflect `flit_core` usage.
 - Refined dependency list (removed `msgpack` from core requirements).
 - Updated development and test command guidelines.
 
 ### Added
 - Changelog file
+- `_paletteTiles` / `_paletteUnits` palettes in `artist` module.
 
 ## [0.2.0] - 2026-10-02
 
