@@ -26,22 +26,16 @@ class Mission:
         return self.start, self.final, self.reward, self.owner
 
 class Town(tild.Land):
-    def __init__(self, name= "SalesRun", tabletop= None, numberOfActors= 14):
-        super(Town, self).__init__(
-            tabletop,
-            bankOfUnits= [
-                Seller(i, name=n)
-                for i, n in zip(range(0, numberOfActors+1), ["-"] + [ chr( ord('A') + i%26 ) for i in range(numberOfActors) ])
-            ]
-        )
+    def __init__(self, name= "SalesRun", aMap= None, numberOfActors= 14):
+        super(Town, self).__init__(aMap)
         self._missions= []
         self._encumbers= []
         self.resetEncumbers(0.0)
         self._name= name
     
     # Initializing:
-    def initTabletop( self, tabletop, defaultEncumberValue= 0.0):
-        super(Town, self).initTabletop( tabletop )
+    def initMap( self, aMap, defaultEncumberValue= 0.0):
+        super(Town, self).setMap( aMap )
         self.resetEncumbers( defaultEncumberValue )
         return self
 

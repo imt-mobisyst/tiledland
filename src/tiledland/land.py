@@ -38,6 +38,10 @@ class Land():
         self._map= aMap
         self._interfaces= [ Interface(self) ]
 
+    # Construction: 
+    def setMap(self, aMap):
+        self._map= aMap
+
     # Accessor:
     def map(self):
         return self._map
