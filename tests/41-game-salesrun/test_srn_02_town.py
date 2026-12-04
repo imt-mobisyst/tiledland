@@ -10,7 +10,7 @@ sys.path.insert( 1, workdir )
 import src.tiledland.game.salesrun as srn
 
 """
-Test - Land
+Test - Town
 """
 
 refMatrix= [
@@ -33,8 +33,8 @@ refMatrix= [
     [43, 44, 45, 46, 47,   , 48,   ,   ,   ]
 """
 
-def test_srn_land():
-    model= srn.Land( "Cool-Land" )
+def test_srn_town():
+    model= srn.Town( "Cool-Land" )
     assert model.name() == "Cool-Land"
 
     model.initTabletop( tild.Map().initGrid( refMatrix, 0.9, 0.1 ) )
@@ -66,7 +66,7 @@ def test_srn_land():
 
 def test_srn_graph():
     # Game MoveIt:
-    land= srn.Land( "Testland", tild.Map().initGrid( refMatrix, 0.9, 0.1 ) )
+    land= srn.Town( "Testland", tild.Map().initGrid( refMatrix, 0.9, 0.1 ) )
     model= land.tabletop()
 
     print( f">>> {model.neighbours(11)}" )
@@ -89,9 +89,9 @@ def test_srn_graph():
     assert model.clockPosition(11, 3) == 12
     assert model.clockPosition(11, 9) == 11
 
-def test_srn_withCarrier():
+def test_srn_withSeller():
     # Game MoveIt:
-    land= srn.Land( "Testland", tild.Map().initGrid( refMatrix, 0.9, 0.1 ), numberOfActors=2 )
+    land= srn.Town( "Testland", tild.Map().initGrid( refMatrix, 0.9, 0.1 ), numberOfActors=2 )
     tabletop= land.tabletop()
 
     assert land.popSimpleActor(tild.Agent(), 1)  == 1
@@ -161,14 +161,14 @@ def test_srn_withCarrier():
 
 def test_long_srn_emcomber():
     # Game MoveIt:
-    model= srn.Land( numberOfActors=2 )
+    model= srn.Town( numberOfActors=2 )
     model.initGrid( refMatrix, 0.9, 0.1 )
 
     for i in range(1, 49) :
         assert model.encumber(i) == 0.0
 
     # Game MoveIt:
-    model= srn.Land( numberOfActors=2 )
+    model= srn.Town( numberOfActors=2 )
     encumber= [
         [ 25,  20,  32  ],
         [ 0.6, 0.5, 0.4 ]

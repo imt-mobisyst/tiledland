@@ -4,6 +4,15 @@ Following [KeepAChangeLog](https://keepachangelog.com/) principles.
 
 Type of changes: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed** and **Security** to marck vulnerabilities. 
 
+## [Unreleased]
+
+### Added
+- SalesRun `Prospect` unit and dedicated documentation.
+
+### Changed
+- Renamed SalesRun `Carrier` and SalesRun-specific `Land` concepts to `Seller` and `Town`.
+- Updated documentation examples and API references for `Unit`, `Map`, `Land`, and `ArtistBasic`.
+
 ## [0.2.1] - 2026-11-11
 
 ### Changed

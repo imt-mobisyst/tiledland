@@ -1,35 +1,34 @@
 # Serialization and Copies
 
-Model objects offer a `hacka.DataTree` representation. It allows transmitting a structure and reconstructing objects; it is not by itself a versioned save policy.
+## Core Serialization
 
-## Entity Round-trip
+The current core classes `Unit`, `Tile`, `Map`, and `Land` do **not** expose a common `asDataTree()`, `fromDataTree()`, or `dataTreeCopy()` API. Older examples using those methods belong to previous versions and must not be used with this version.
 
-```python
-from tiledland import Entity
+Applications that need persistence should define an explicit, versioned format for the values they require: metadata, pose, outline points, tile categories, adjacencies, and unit selectors. Rendering palettes are application configuration and are not part of a unit's state.
 
-source = Entity(group=2, name="Robot").setPosition( Point(1.0, 2.0) )
-arbre = source.asDataTree()
-restauree = Entity().fromDataTree(arbre)
-assert restauree.name() == "Robot"
-assert restauree.position().asTuple() == (1.0, 2.0)
-assert restauree.group() == 2
-```
+SalesRun contains experimental `hacka.DataTree` conversion methods for game state, but its `Town` class is still being migrated to the current `Land` API. See [SalesRun status](salesrun.md).
 
-The entity notably encodes its name, group, selector, pose, and reference shape. A customized brush is not serialized as such; do not assume that the appearance will be strictly preserved.
+## Copying a Unit
 
-## Copying a Tabletop Without Units
+`Unit.copy()` preserves metadata and pose, but shares the original **outline and position references**. Copy those objects explicitly when the two units must evolve independently:
 
 ```python
-from tiledland import Tabletop
+from tiledland import Convex, Point, Unit
 
-source = Tabletop().initLine(2)
-copie = source.dataTreeCopy()
-assert copie.numberOfTiles() == 2
-assert copie.numberOfUnits() == 0
-copie.clear()
-assert source.numberOfTiles() == 2
+source = Unit(
+    outline=Convex().initArrowTip(0.6),
+    position=Point(1.0, 2.0),
+    name="Robot",
+)
+copied = source.copy()
+copied.setOutline(source.outline().copy())
+copied.setPosition(source.position().copy())
+copied.translate(Point(1.0, 0.0))
+
+assert source.position().asTuple() == (1.0, 2.0)
+assert copied.position().asTuple() == (2.0, 2.0)
 ```
 
-Restoring a tabletop containing units currently fails: `Tile.setIndex()` calls a missing `Entity.setArea()` method. This example is therefore limited to tabletops without units.
+`shape()` already returns a new projected polygon, so modifying that returned shape does not alter the unit outline. In contrast, `outline()` and `position()` expose internal references.
 
-`Tabletop` exposes `dataTreeCopy()`, and not `copy()`. Subclasses and their additional attributes are not automatically preserved: define an explicit format before serializing custom business objects. Defects in managing shared shapes make a check for data independence necessary for advanced uses.
+Do not use `Tile.copy()` as a deep-copy mechanism in this version: it does not return the new tile and its unit-copy bookkeeping is incomplete. `Agent.copy()` also has defects when a map is attached. Prefer explicit reconstruction followed by tests for object independence.

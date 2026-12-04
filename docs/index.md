@@ -1,33 +1,36 @@
 # TiledLand
 
-TiledLand is a Python library for simulating flat worlds composed of convex polygonal tiles. Each tile can contain mobile objects; its connections to other tiles form a movement graph.
+TiledLand is a Python library for simulating flat worlds composed of convex polygonal tiles. Each tile can contain units, and its connections to other tiles form a directed movement graph.
 
 ![](figs/tiledland-ex01.png)
 
-The project is used to experiment with geometry, navigation, and multi-agent systems. This documentation describes the local code of version **0.2.1**, including its current capabilities and limitations.
+The project is used to experiment with geometry, navigation, rendering, and multi-agent systems. This documentation describes the local code of version **0.2.1**, including its current capabilities and limitations.
 
 ## Getting Started
 
 1. [Install the library and create your first scene](getting-started.md).
-2. [Understand units](core-unit.md) and [tiles and tabletops](core-tabletop.md).
+2. [Understand units](core-unit.md) and [tiles and maps](core-tabletop.md).
 3. [Produce an SVG or PNG rendering](ihm-rendering.md).
-4. [Associate bodies with actors](as-land.md) and [program a decision](as-agent.md).
+4. [Associate units with agents](as-land.md) and [program a decision](as-agent.md).
 
 ## Model Organization
 
 | Object | Role |
 | --- | --- |
 | `Point`, `Line`, `Convex`, `Box`, `Grid` | Geometry and discrete maps |
-| `Entity` | Object with a shape, position, and orientation |
-| `Tile` | Entity representing an area, its neighbors, and its content |
-| `Tabletop` | Collection of tiles and connection graph |
-| `Actor` | Association between an agent and one or more bodies |
-| `Land` | Board, body models, and actor collection |
-| `Agent`, `Action` | Behavioral sketch using state machines |
-| `Artist` | Rendering on a graphic medium |
+| `AbsShaped`, `Shaped`, `Rectangle` | Common shaped-object abstractions |
+| `Unit` | Object with an outline, position, and orientation |
+| `Tile` | Shaped area with neighbors and hosted units |
+| `Map` | Collection of tiles, graph operations, and unit movement |
+| `Interface` | Association between an agent and unit selectors |
+| `Land` | A map and its agent interfaces |
+| `Agent`, `Action` | Minimal state-machine and action descriptions |
+| `Artist`, `ArtistBasic` | Drawing primitives and rendering of maps and units |
+
+The former `Entity`, `Mobile`, and `Tabletop` names have been replaced by `Unit` and `Map`. Rendering is performed by an `Artist`; shaped objects no longer provide `render()` or `renderOn()` methods.
 
 ## Scope
 
-Scene constructions, transformations, and renderings already allow for experiments. The `Agent` layer remains partial; the examples in this documentation avoid its currently defective methods.
+Scene construction, transformations, graph navigation, and SVG/PNG rendering are covered by tests. The generic `Agent` layer remains partial. Experimental games have their own maturity level: in particular, [SalesRun](salesrun.md) is currently being migrated to the `Unit`, `Map`, and `Land` APIs.
 
-The [geometry](core-geometry.md), [map import](core-maps.md), [serialization](as-serialization.md), and [practical reference](api.md) pages complete the journey. The [contribution guide](development.md) explains how to test and build this documentation.
+The [geometry](core-geometry.md), [map import](core-maps.md), [serialization and copies](as-serialization.md), [practical reference](api.md), and [known limits](limitations.md) pages complete the journey. The [contribution guide](development.md) explains how to test the project and build this documentation.

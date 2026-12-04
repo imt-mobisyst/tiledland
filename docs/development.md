@@ -5,45 +5,53 @@
 | Folder | Content |
 | --- | --- |
 | `src/tiledland/geometry/` | Primitives and grid conversion |
-| `src/tiledland/artist/` | Brushes, artists, and supports |
-| `src/tiledland/game/` | Experimental scenarios |
-| `src/tiledland/interface/` | Integrations, including map loading |
+| `src/tiledland/artist/` | Brushes, artists, and output supports |
+| `src/tiledland/game/` | Experimental scenarios, including SalesRun |
+| `src/tiledland/interface/` | Integrations, including ROS map loading |
 | `tests/` | Tests and reference resources |
-| `demo/` | Demonstrations, some of which are old |
+| `demo/` | Demonstrations, some of which target older APIs |
 | `docs/` | Markdown sources of this site |
 
-## Running Tests
+## Checks
 
-From the root of the repository, after project installation:
+From the repository root, after editable installation:
 
 ```sh
-python -m pytest -q -k 'not long'
-python -m pytest -q tests/06-regressions
+python3 -m pip install -e .
+pytest -k "not long"
+ruff check src
+mypy src
 ```
 
-The filter excludes names containing `long`; it is not a universal guarantee of duration. Some tests write `shot-*` files in the current directory. Use a dedicated working copy to avoid overwriting renders you wish to keep.
+The pytest filter excludes names containing `long`; it is not a universal duration guarantee. Some tests write `shot-*` files in the current directory. Use a dedicated working copy to avoid overwriting renders you wish to keep.
 
-Regression tests describe the expected behavior even when the code does not yet respect it. See the [current balance](limitations.md).
+SalesRun currently has known `Town` migration failures. Do not hide them with `xfail`; see [known limits](limitations.md).
 
 ## Building the MkDocs Site
 
 ```sh
-python -m pip install -r requirements-docs.txt
-python -m mkdocs serve
+python3 -m pip install -r requirements-docs.txt
+python3 -m mkdocs serve
 ```
 
 The command displays the local server address. For a controlled build:
 
 ```sh
-python -m mkdocs build --strict
+python3 -m mkdocs build --strict
 ```
 
-The configuration preserves the `readthedocs` theme, local CSS, and Markdown sources. The static site is produced in `site/`. Search is provided by the MkDocs `search` plugin.
+The configuration uses the `readthedocs` theme, local CSS, Markdown sources, and the MkDocs `search` plugin. The static site is produced in `site/`.
 
-## Adding a Page
+## Adding or Updating a Page
 
-Create the file in `docs/`, add it to the `mkdocs.yml` navigation, use relative links to other pages, and execute examples before building the site. Specify when a block depends on a repository resource or an optional component.
+Create or edit the Markdown file in `docs/`, add new pages to the `mkdocs.yml` navigation, and use relative links to other pages. Execute Python examples against the local sources before publishing them. Specify when a block depends on a repository resource, an optional component, or an unfinished migration.
+
+The class diagram source is `docs/figs/diagramUML.dot`. After editing it, regenerate the SVG with Graphviz:
+
+```sh
+dot -Tsvg docs/figs/diagramUML.dot -o docs/figs/diagramUML.svg
+```
 
 ## Publishing
 
-Build then examine the site before publishing it. The existing script `bin/docs-deploy.sh` depends on `config.toml` and performs Git operations, including a remote push. This is not a simple local preview. No publication was performed during the writing of this documentation.
+Build and examine the site before publishing it. The existing `bin/docs-deploy.sh` script depends on `config.toml` and performs Git operations, including a remote push. It is not a simple local preview. No publication is performed by `mkdocs build`.

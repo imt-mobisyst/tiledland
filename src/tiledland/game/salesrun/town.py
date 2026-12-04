@@ -3,7 +3,7 @@ import random, hacka
 import tiledland as tild
 from tiledland.geometry import Point, Convex, Box
 
-from .carrier import Carrier
+from .seller import Seller
 
 class Mission:
     def __init__( self, start= 0, final= 0, reward= 0, owner= 0 ):
@@ -25,12 +25,12 @@ class Mission:
     def asTuple(self):
         return self.start, self.final, self.reward, self.owner
 
-class Land(tild.Land):
+class Town(tild.Land):
     def __init__(self, name= "SalesRun", tabletop= None, numberOfActors= 14):
-        super(Land, self).__init__(
+        super(Town, self).__init__(
             tabletop,
             bankOfUnits= [
-                Carrier(i, name=n)
+                Seller(i, name=n)
                 for i, n in zip(range(0, numberOfActors+1), ["-"] + [ chr( ord('A') + i%26 ) for i in range(numberOfActors) ])
             ]
         )
@@ -41,7 +41,7 @@ class Land(tild.Land):
     
     # Initializing:
     def initTabletop( self, tabletop, defaultEncumberValue= 0.0):
-        super(Land, self).initTabletop( tabletop )
+        super(Town, self).initTabletop( tabletop )
         self.resetEncumbers( defaultEncumberValue )
         return self
 
@@ -56,17 +56,17 @@ class Land(tild.Land):
     def name(self):
         return self._name
     
-    def carrierTile(self, iCarrier= 1, iPlayer= 1):
-        return self.unit(iCarrier, iPlayer).tile()
+    def sellerTile(self, iSeller= 1, iPlayer= 1):
+        return self.unit(iSeller, iPlayer).tile()
     
-    def carrierMission(self, iCarrier= 1, iPlayer= 1):
-        mission= self.unit(iCarrier, iPlayer).mission()
+    def sellerMission(self, iSeller= 1, iPlayer= 1):
+        mission= self.unit(iSeller, iPlayer).mission()
         if mission != 0 : 
             return mission
         return self.missionIndexes()[0]
 
-    def carrierGoal(self, iCarrier= 1, iPlayer= 1):
-        mission= self.unit(iCarrier, iPlayer).mission()
+    def sellerGoal(self, iSeller= 1, iPlayer= 1):
+        mission= self.unit(iSeller, iPlayer).mission()
         if mission != 0 : 
             return self.mission( mission ).final
         mission= self.missionIndexes()[0]
@@ -90,7 +90,7 @@ class Land(tild.Land):
             i+= 1
         return l
     
-    def carrierTiles(self, iPlayer):
+    def sellerTiles(self, iPlayer):
         return [ m.tile() for m in self.units(iPlayer) ]
     
     def encumber(self, iTile):
@@ -103,7 +103,7 @@ class Land(tild.Land):
                 car.setMove(0)
 
     def append( self, tile, encumber= 0.0 ):
-        super(Land, self).append(tile)
+        super(Town, self).append(tile)
         self._encumbers.append(encumber)
 
     def setEncumber( self, iTile, value ):
@@ -115,11 +115,11 @@ class Land(tild.Land):
         return self
 
     def clear( self ):
-        super(Land, self).clear()
+        super(Town, self).clear()
         self._missions= []
 
     def addTile( self, aTile, encumber= 0.0 ):
-        super(Land, self).appendTile(aTile)
+        super(Town, self).appendTile(aTile)
         self._encumbers.append(encumber)
         return self._size
 
@@ -133,8 +133,8 @@ class Land(tild.Land):
     def clearMissions(self):
         self._missions= []
         for group in range(self.numberOfGroups()+1) :
-            for iCarrier in range(1, self.numberOfUnits(group)+1) :
-                self.unit( iCarrier, group ).setMission(0)
+            for iSeller in range(1, self.numberOfUnits(group)+1) :
+                self.unit( iSeller, group ).setMission(0)
         return self
 
     def addMission( self, iFrom, iTo, pay= 124 ):
@@ -173,18 +173,18 @@ class Land(tild.Land):
             return False
         # move:
         # Get from iFrom
-        carrier= tbtop.tile(iFrom).unit()
+        seller= tbtop.tile(iFrom).unit()
         tbtop.tile(iFrom).clear()
 
         # Set on iTo
-        tbtop.tile(iTo).append(carrier)
-        #carrier.setTile( iTo )
-        carrier.setPose( tbtop.tile(iTo).position(), carrier.orientation() )
+        tbtop.tile(iTo).append(seller)
+        #seller.setTile( iTo )
+        seller.setPose( tbtop.tile(iTo).position(), seller.orientation() )
         return iTo
     
     # Hacka.DataTree interface:
     def asDataTree( self ):
-        return hacka.DataTree( self._name, [], [], [ super(Land, self).asDataTree(), self.missionsAsDataTree() ] )
+        return hacka.DataTree( self._name, [], [], [ super(Town, self).asDataTree(), self.missionsAsDataTree() ] )
     
     def missionsAsDataTree(self):
         missionDataTree= hacka.DataTree( "Missions" )
@@ -192,17 +192,17 @@ class Land(tild.Land):
             missionDataTree.append( hacka.DataTree( "Mission", m.asList() ) )
         return missionDataTree
     
-    def carriersAsDataTree(self):
-        mobiles= hacka.DataTree( "Carriers" )
+    def sellersAsDataTree(self):
+        mobiles= hacka.DataTree( "Sellers" )
         for group in range( self.numberOfGroups() ):
-            for car in self.units( group ):
-                mDataTree= hacka.DataTree( "carrier", [group, car.id(), car.mission()] )
+            for seller in self.units( group ):
+                mDataTree= hacka.DataTree( "seller", [group, seller.id(), seller.mission()] )
                 mobiles.append(mDataTree)
         return mobiles
 
     def fromDataTree( self, aDataTree ):
         self._name= aDataTree.label()
-        super(Land, self).fromDataTree( aDataTree.child(1) )
+        super(Town, self).fromDataTree( aDataTree.child(1) )
         self.missionsFromDataTree(  aDataTree.child(2) )
         return self
     
@@ -212,21 +212,21 @@ class Land(tild.Land):
             self._missions.append( Mission().fromList( childDataTree.digits() ) )
         return self._missions
     
-    def carriersFromDataTree(self, aDataTree):
+    def sellersFromDataTree(self, aDataTree):
         self.clearUnits()
         for c in aDataTree.children() :
             iPlayer= c.digit(1)
-            iCarrier= c.digit(2)
+            iSeller= c.digit(2)
             pos= c.digit(3)
             mis= c.digit(4)
-            carrier= self.tileAppendUnit( pos, Entiry(iPlayer) )
-            assert carrier.id() == iCarrier
-            carrier.setMission(mis)
+            seller= self.tileAppendUnit( pos, Seller(iPlayer) )
+            assert seller.id() == iSeller
+            seller.setMission(mis)
         return self._units
 
     def setOnState(self, aDataTree):
         self.missionsFromDataTree( aDataTree.child(1) )
-        self.carriersFromDataTree( aDataTree.child(2) )
+        self.sellersFromDataTree( aDataTree.child(2) )
         return aDataTree.digit(1)
     
     # Rendering :

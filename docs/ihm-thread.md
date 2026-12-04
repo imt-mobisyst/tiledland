@@ -12,7 +12,7 @@ Generic agents are still incomplete. Use the operational methods described in th
 
 One possible organization consists of entrusting all modifications to a single thread and passing commands to it via a queue. The rendering thread must read a consistent state: protect reading and writing or prepare an independent display representation.
 
-A simple copy of `Entity` does not guarantee the absence of shared shapes or brushes. Do not consider `copy()` as complete isolation between threads.
+`Unit.copy()` shares the outline and position references, and default artist palettes contain shared mutable brushes. Do not consider `copy()` as complete isolation between threads; explicitly copy the data required by each execution context.
 
 ## Reproducibility
 

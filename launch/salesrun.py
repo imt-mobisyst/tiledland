@@ -33,8 +33,8 @@ for k in conf:
     print( f"- {k}: {valueStr}" )
 
 # Create game nstance :
-world= srn.World( conf["conf"] ).initGrid( conf["grid"], conf["tileSize"], encumbers=conf["encumbers"] )
-master= srn.GameMaster( world, tic=conf["tic"] )
+town= srn.Town( conf["conf"] ).initGrid( conf["grid"], conf["tileSize"], encumbers=conf["encumbers"] )
+master= srn.GameMaster( town, tic=conf["tic"] )
 
 # Start the numberOfGames games :
 master.testPlayer( bot, numberOfGames )

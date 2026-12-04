@@ -1,45 +1,50 @@
 # Agents and Decisions
 
-The `Agent` class offers a minimal state machine. A state is a function that receives the agent and produces an `Action`. `Action` preserves an identifier and attributes: `WAIT=0`, `MOVE=1`, `ROTATE=2`.
+The `Agent` class offers a minimal state machine. A state is a function that receives the agent and produces an `Action`. `Action` preserves an identifier and attributes: `WAIT=0`, `MOVE=1`, and `ROTATE=2`.
 
 ## Executing a State
 
 ```python
-from tiledland import Agent, Action
+from tiledland import Action, Agent
 
-def aller_est(agent):
+def go_east(agent):
     agent.setStateProcessus(Agent.stateInfinitWait)
     return Action(Action.MOVE, Action.DIR_E)
 
-agent = Agent(state=aller_est)
+agent = Agent(state=go_east)
 action = agent.runStateProcessus()
 assert action.identifier() == Action.MOVE
 assert action.attribute(0) == Action.DIR_E
 assert agent.runStateProcessus().identifier() == Action.WAIT
 ```
 
-The default agent starts in `stateInitialize`, which produces a wait and then selects `stateInfinitWait`. `setStateProcessus()` accepts a function or a bound method.
+The default agent starts in `stateInitialize`, which produces a wait action and then selects `stateInfinitWait`. `setStateProcessus()` accepts a function or a bound method.
 
 ## Application Responsibility
 
-An action is an intention; it does not modify the world. The application must read its identifier, determine a destination, verify the rules, and then modify the tabletop. An explicit loop for movement on a graph can be:
+An action is an intention; it does not modify the world. The application must read its identifier, determine a destination, verify the rules, and then modify the map. An explicit movement loop can be:
 
 ```python
-from tiledland import Agent, Action, Entity, Tabletop
+from tiledland import Action, Agent, Map, Unit
 
-plateau = Tabletop().initLine(2)
-corps = plateau.tileAppendUnit(1, Entity())
-agent = Agent(state=lambda agent: Action(Action.MOVE, 2))
+world = Map().initLine(2)
+robot = Unit(name="Robot")
+position = world.tileAppendUnit(1, robot)
+agent = Agent(state=lambda current: Action(Action.MOVE, 2))
 action = agent.runStateProcessus()
+
 if action.identifier() == Action.MOVE:
-    destination = action.attribute(0)  # Local convention: tile identifier.
-    if plateau.isEdge(corps.enclave(), destination):
-        plateau.tileMoveEntity(corps.enclave(), corps.index(), destination)
-assert corps.enclave() == 2
+    destination = action.attribute(0)  # Local convention: a tile identifier.
+    if world.isEdge(1, destination):
+        position = world.tileMoveUnit(1, position, destination)
+
+assert world.unit(2, position) is robot
 ```
 
-This example explicitly chooses a tile as an action attribute; the previous example chose a direction. `Action` does not impose a schema: fix a convention in each simulation.
+This example uses a tile identifier as an action attribute; the previous example used a clock direction. `Action` does not impose a schema: define a convention in each simulation.
 
 ## Current State
 
-`perceive()` does not yet update perception. `decide()` currently returns `None`, even when a state produces an action; therefore, examples use `runStateProcessus()`. `perceivedBody()` returns the body in the corrected local code. Copying an agent with a tabletop still has defects. `HackaAgent` is an empty class, without an operational distributed transport. See [tests and limits](limitations.md).
+`perceive()` does not update perception. `decide()` executes the current state but discards the resulting action and returns `None`; therefore, these examples use `runStateProcessus()` directly. `perceivedBody()` and `perceivedTabletop()` expose the constructor references. `Agent.copy()` is not reliable when a map is attached, and `HackaAgent` is an empty placeholder. See [known limits](limitations.md).
+
+For an operational agent associated with map units, use the [Land interfaces](as-land.md) and keep rule execution in the application.

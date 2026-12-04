@@ -14,7 +14,7 @@ Test - Players
 " " "
 
 def test_basicBot_wakeUp():
-    world= srn.World("BasicWorld").initGrid([[0, 0], [0, 0]])
+    world= srn.Town("BasicWorld").initGrid([[0, 0], [0, 0]])
     game= srn.GameEngine( world )
     world.teleport( world.agent(1, 1).tile(), 4 )
 
@@ -55,16 +55,16 @@ def test_basicBot_wakeUp():
     assert str(stateDT) == " " "State : 10 : 0.0 0.0
 - Missions : :
   - Mission : 1 2 124 0 :
-- Carriers : :
-  - carrier : 1 1 4 0 :" " "
+- Sellers : :
+  - seller : 1 1 4 0 :" " "
 
     bot.perceive(stateDT)
     assert bot.ticCounter() == 10
     assert bot.decide() == "pass"
 
-    assert str(bot.model().asDataTree()) == str(game.world().asDataTree())
+    assert str(bot.model().asDataTree()) == str(game.town().asDataTree())
 
-    game.world().addMission(2, 4, 112)
+    game.town().addMission(2, 4, 112)
     
     stateDT= game.playerHand(1)
     print( f">>> {stateDT}.")
@@ -72,8 +72,8 @@ def test_basicBot_wakeUp():
 - Missions : :
   - Mission : 1 2 124 0 :
   - Mission : 2 4 112 0 :
-- Carriers : :
-  - carrier : 1 1 4 0 :" " "
+- Sellers : :
+  - seller : 1 1 4 0 :" " "
 
     bot.perceive(stateDT)
 
@@ -83,14 +83,14 @@ def test_basicBot_wakeUp():
     assert bot.decide() == "pass"
 
 def test_basicBot_loop():
-    world= srn.World().initGrid([[0, 0], [0, 0]])
+    world= srn.Town().initGrid([[0, 0], [0, 0]])
     game= srn.GameEngine( world, tic= 10 )
 
     bot= srn.BasicBot()
 
-    assert game.world().missionIndexes() == []
+    assert game.town().missionIndexes() == []
     assert game.init((1, 2))
-    assert game.world().missionIndexes() == [1]
+    assert game.town().missionIndexes() == [1]
 
     t= 10
     while t > 0 :

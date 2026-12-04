@@ -1,31 +1,43 @@
 # Known Limits
 
-This page describes the state of the examined code, not fixed features. Regression tests added to the project make several defects visible.
+This page describes important limits in the current source. It is not a list of guaranteed behaviors.
 
-| Area | Current Limit | Practice to Adopt |
+## Agents and Land
+
+| Area | Current limit | Practice to adopt |
 | --- | --- | --- |
-| `Agent.decide()` | Returns `None` after state execution | Explicitly use `runStateProcessus()` |
-| `Agent.copy()` | Fails with a `Tabletop`; incorrect assignment of the tabletop copy | Explicitly build a new agent |
-| `Agent.perceive()` / `HackaAgent` | Features not implemented | Define perception and transport in the application |
-| `Entity.setShapeArrowTip()` | Incorrect call to the shape constructor | Use `setReferenceShape(Convex().initArrowTip(...))` |
-| `Entity.setOutline()` | Does not reset the effective orientation attribute | Prefer a reference shape and `setPose()` |
-| Default `Land` bank | List and models shared between instances | Provide a new list of new units |
-| Copies and collections | Some internal data remains shared or directly modifiable | Explicitly define object ownership |
+| `Agent.decide()` | Executes the state but returns `None` | Explicitly use `runStateProcessus()` |
+| `Agent.copy()` | Is unreliable when a map is attached and assigns the copied map incorrectly | Explicitly build a new agent |
+| `Agent.perceive()` / `HackaAgent` | Perception is a no-op and `HackaAgent` is empty | Define perception and transport in the application |
+| `Land.selector()` | Refers to an undefined variable | Use `Land.interface(id).selector(unitId)` |
+| Agent selectors | Direct map edits do not update `Land` interfaces | Update selectors explicitly or use `Land` actions |
 
-## Tabletop Restoration
+## Units, Tiles, and Maps
 
-Verification of examples revealed that `dataTreeCopy()` fails on a tabletop containing an entity: `Tile.setIndex()` calls `Entity.setArea()`, a missing method. The serialization example is therefore limited to a tabletop without units.
+- `Unit.copy()` shares outline and position references. Copy those objects explicitly for independent units.
+- `Tile.copy()` does not return the copy and has incomplete unit bookkeeping; do not use it as a deep copy.
+- `Tile.setIndex()` calls the missing `Unit.setEnclave()` method when the tile contains units. Operations that reindex populated tiles can therefore fail.
+- `Map.tileOrientUnit()` and `Map.tileRotateUnit()` ignore the requested unit position and always select the first unit in the tile. `Land` movement and orientation actions inherit this limitation.
+- `tileAppendUnit()`, `tileRemoveUnit()`, and `tileMoveUnit()` manage positions in a tile, not the separate `Unit.index()` metadata.
+- Core `Unit`, `Tile`, `Map`, and `Land` classes do not currently provide the old `DataTree` serialization API.
 
-## Movements and Orientations
+## SalesRun Migration
 
-A reading of `tileOrientEntity()` and `tileRotateEntity()` shows that they select the first entity of the tile instead of passing the requested index. `tileClockMoveEntity()` also performs a rotation call with the target identifier after the movement. These points must be corrected and tested before relying on these methods in scenes with multiple bodies. Tutorials use direct movement and transformations on the entity itself.
+`Seller` and `Prospect` derive from `Unit`, but `Town` still passes the removed `bankOfUnits` argument to `Land` and calls other old APIs. `Town` construction currently fails, blocking the complete game loop and launcher. `Prospect` is not yet integrated into missions or rendering. See the [SalesRun page](salesrun.md).
+
+## Rendering and Interfaces
+
+- Shaped objects no longer have `render()` or `renderOn()` methods; use `ArtistBasic.drawUnit()`, `drawTile()`, or `drawMap()`.
+- `Artist.toWorld()` currently returns `(0, 0)` and cannot convert mouse coordinates. Implement the inverse camera transform in the application when needed.
+- Default palette lists and their brushes are mutable shared objects. Supply independent palettes when isolation matters.
+- The model provides no locking or thread-safety guarantee.
 
 ## Scale and Robustness
 
-`connectAllClose()` compares pairs of tiles, which represents a quadratic cost in the number of tiles even before the cost of polygonal distances. Measure times on target maps before sizing an experiment.
+`connectAllClose()` compares pairs of tiles, representing quadratic growth in the number of tiles even before polygon-distance costs. Measure performance on target maps.
 
-Several validations rely on `assert`. The Python `-O` option disables them; it can even remove calls placed in an assertion, such as a tile creation in `fromGridRectangles()`. Do not use this mode for this version.
+Several validations rely on `assert`. Python's `-O` option disables them and can remove calls placed inside assertions, such as tile creation in `fromGridRectangles()`. Do not use optimized mode for this version.
 
 ## Tests
 
-During the initial audit, before the local correction of `perceivedBody()`, the suite with the new tests showed: **137 successes, 8 failures, 7 tests excluded** by the `not long` filter. The failures are defects expected by the audit but remain true failures: they are not masked by `xfail`. This historical balance is not the result of the corrected version. `perceivedBody()` now returns the body in the local code; rerun the suite to obtain an updated balance.
+Run `pytest -q -k "not long"` from the repository root. At this documentation update, the core tests pass, while three non-long tests in `tests/41-game-salesrun/test_srn_02_town.py` fail because `Town` uses the obsolete `Land` constructor. Treat these as real migration failures, not expected successes.

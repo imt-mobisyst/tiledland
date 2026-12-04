@@ -46,4 +46,4 @@ assert grille.cell(2, 2) == 1
 
 `cell(x, y)` uses indices starting from **1**, unlike the underlying Python lists. The vertical axis is counted from the bottom: the first row of the matrix corresponds to the highest `y` value.
 
-`makeRectangles()` and `makeConvexes()` extract regions to build a tabletop. Their size parameters should not be assumed to be a size in meters without verification: conversion operations also use the resolution. The recommended path is that of the [maps](maps.md) page.
+`makeRectangles()` and `makeConvexes()` extract regions to build a tabletop. Their size parameters should not be assumed to be a size in meters without verification: conversion operations also use the resolution. The recommended path is that of the [maps](core-maps.md) page.

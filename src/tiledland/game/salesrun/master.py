@@ -1,26 +1,26 @@
 import random, hacka, tiledland as tild
 
-from .carrier import Carrier
-from .land import Land
+from .seller import Seller
+from .town import Town
 
 class GameEngine( hacka.AbsGame ) :
 
     # Initialization:
-    def __init__( self, world, numberOfPlayers=1, numberOfCarriers= 1, tic= 10, seed=False ):
+    def __init__( self, town, numberOfPlayers=1, numberOfSellers= 1, tic= 10, seed=False ):
         super().__init__()
         self._seed= seed
         # GameEngine:
-        assert( type(world) == World )
+        assert( type(town) == Town )
         self._numberOfPlayers= numberOfPlayers
-        self._model= world
+        self._model= town
         self._model.clearUnits()
         self._model.computeDistances()
         self._initialTic= tic
         self._tic= 0
         # Initialize Players:
         for pId in range(1, self._numberOfPlayers+1) :
-            for tileId in random.choices( range(1, self._model.size()+1 ), k = numberOfCarriers ) :
-                self._model.tileAppendUnit( tileId, Unit(pId) )
+            for tileId in random.choices( range(1, self._model.size()+1 ), k = numberOfSellers ) :
+                self._model.tileAppendUnit( tileId, Seller(owner=pId) )
         self._scores= [ 0.0 for i in range(self._numberOfPlayers+1) ]
     
     # Game interface :
@@ -34,25 +34,25 @@ class GameEngine( hacka.AbsGame ) :
         data= hacka.DataTree( "State", [self._tic], self._scores )
         # Missions :
         data.append( self._model.missionsAsDataTree() )
-        # Mobiles :
-        data.append( self._model.carriersAsDataTree() )
+        # Sellers :
+        data.append( self._model.sellersAsDataTree() )
         return data
 
     def applyAction( self, action, iPlayer=1 ):
         # Interpret action string
         decompo= action.split(" ")
-        iCarrier= 1
-        while len(decompo) > 0 and iCarrier <= self.numberOfPlayers() :
+        iSeller= 1
+        while len(decompo) > 0 and iSeller <= self.numberOfPlayers() :
             act= decompo.pop(0)
             if act == 'go' :
                 clockDir= int(decompo.pop(0))
-                self.setMoveAction(iPlayer, iCarrier, clockDir)
+                self.setMoveAction(iPlayer, iSeller, clockDir)
             elif act == 'do' :
                 missionId= int(decompo.pop(0))
-                self.setMissionAction(iPlayer, iCarrier, missionId)
+                self.setMissionAction(iPlayer, iSeller, missionId)
             elif act != 'pass' :
                 break
-            iCarrier+=1
+            iSeller+=1
         return True
 
     def tic( self ):
@@ -70,13 +70,13 @@ class GameEngine( hacka.AbsGame ) :
         return self._numberOfPlayers
 
     # Accessor :
-    def world(self):
+    def town(self):
         return self._model
     
     def score(self, iPlayer):
         return self._scores[iPlayer]
     
-    def numberOfCarriers(self, iPlayer=1):
+    def numberOfSellers(self, iPlayer=1):
         return len( self._model.units(iPlayer) )
     
     def ticCounter(self):
@@ -93,31 +93,31 @@ class GameEngine( hacka.AbsGame ) :
             self._model.addMission( mission[0], mission[1] )
         return self._model.asDataTree()
 
-    def setMoveAction( self, iPlayer, iCarrier, clockDir ):
+    def setMoveAction( self, iPlayer, iSeller, clockDir ):
         # Security:
-        if not(self._model.isUnit(iCarrier, iPlayer) and 0 <= clockDir and clockDir <= 12):
+        if not(self._model.isUnit(iSeller, iPlayer) and 0 <= clockDir and clockDir <= 12):
             return False
-        self._model.unit(iCarrier, iPlayer).setMove(clockDir)
+        self._model.unit(iSeller, iPlayer).setMove(clockDir)
         return True
     
-    def setMissionAction(self, iPlayer, iCarrier, iMission):
+    def setMissionAction(self, iPlayer, iSeller, iMission):
         # Security:
         model= self._model
-        if not( model.isUnit(iPlayer, iCarrier) and model.isMission(iMission) ) :
+        if not( model.isUnit(iPlayer, iSeller) and model.isMission(iMission) ) :
             return False
         # Localvariable:
-        carrier= model.unit(iCarrier, iPlayer)
+        seller= model.unit(iSeller, iPlayer)
         iFrom, iTo, pay, owner= model.mission(iMission).asTuple()
         # Mission start:
-        if carrier.mission() == 0 : 
-            if carrier.tile() == iFrom and owner == 0 :
-                carrier.setMission( iMission )
+        if seller.mission() == 0 :
+            if seller.tile() == iFrom and owner == 0 :
+                seller.setMission( iMission )
                 model.updateMission(iMission, iFrom, iTo, pay, iPlayer)
                 return True
             return False
         # Mission end:
-        if carrier.mission() == iMission and carrier.tile() == iTo : 
-            carrier.setMission(0)
+        if seller.mission() == iMission and seller.tile() == iTo :
+            seller.setMission(0)
             self._scores[iPlayer]+= pay
             model.updateMission(iMission, 0, iTo, 0, iPlayer)
             model.addMissionAtRandom()
@@ -184,18 +184,18 @@ class GameEngine( hacka.AbsGame ) :
    
     
     def toward(self, iTile, iTarget):
-        world= self.world()
+        town= self.town()
         # If no need to move:
         if iTile == iTarget :
             return 0, iTile
         # Get candidates:
-        clockdirs= world.clockBearing(iTile)
-        nextTiles= world.adjacencies(iTile)
+        clockdirs= town.clockBearing(iTile)
+        nextTiles= town.adjacencies(iTile)
         selectedDir= clockdirs[0]
         selectedNext= nextTiles[0]
         # Test all candidates:
         for clock, tile in zip( clockdirs, nextTiles ) :
-            if world._distances[tile][iTarget] < world._distances[selectedNext][iTarget] :
+            if town._distances[tile][iTarget] < town._distances[selectedNext][iTarget] :
                 selectedDir= clock
                 selectedNext= tile
         # Return the selected candidates:
@@ -212,8 +212,8 @@ class GameEngine( hacka.AbsGame ) :
         return move, path
     
 class GameMaster( hacka.SequentialGameMaster ) :
-    def __init__( self, world, numberOfPlayers=1, numberOfCarriers= 1, tic= 10, seed=False ):
+    def __init__( self, town, numberOfPlayers=1, numberOfSellers= 1, tic= 10, seed=False ):
         super().__init__(
-            GameEngine( world, numberOfPlayers, numberOfCarriers, tic, seed ), 
+            GameEngine( town, numberOfPlayers, numberOfSellers, tic, seed ),
             numberOfPlayers
     )

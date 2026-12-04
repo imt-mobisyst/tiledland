@@ -4,14 +4,16 @@ nav:
   - Home: index.md
   - Getting Started: getting-started.md
   - Spatial Model:
-      - Units: core-entity.md
-      - Tiles and Tabletop: core-tabletop.md
+      - Units: core-unit.md
+      - Tiles and Maps: core-tabletop.md
       - Geometry: core-geometry.md
       - Maps: core-maps.md
   - Simulation:
-      - Land and Actors: as-land.md
+      - Land and Agent Interfaces: as-land.md
       - Agents and Decisions: as-agent.md
       - Serialization: as-serialization.md
+  - Games:
+      - SalesRun: salesrun.md
   - Display and Interfaces:
       - Rendering: ihm-rendering.md
       - Desktop Interface: ihm-gui.md
@@ -20,6 +22,7 @@ nav:
   - --- --- --- --- --- --- --- --- ---:
     - Practical Reference: api.md
     - FAQ: faq.md
+    - Known Limits: limitations.md
     - Development: development.md
 
 markdown_extensions:

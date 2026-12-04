@@ -1,13 +1,13 @@
 import time
 from hacka import Player
-from .land import Land
+from .town import Town
 
 class BasicBot( Player ):
 
     # Constructor:
     def __init__(self):
         super().__init__()
-        self._model= Land()
+        self._model= Town()
         self._id= 0
         self._sumResult= 0.0
         self._countResult= 0
@@ -74,8 +74,8 @@ class ShellPlayer( BasicBot ):
     def decide(self):
         if self._action != "stop" :
             msg= f'tic-{ self.ticCounter() }'
-            msg+= f', tile-{ self._model.carrierTile() }'
-            msg+= f', goal-{ self._model.carrierGoal() }'
+            msg+= f', tile-{ self._model.sellerTile() }'
+            msg+= f', goal-{ self._model.sellerGoal() }'
             msg+= '\n> Enter your action: '
             self._action = input(msg)
         if self._action == "stop" :

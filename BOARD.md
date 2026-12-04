@@ -104,9 +104,25 @@ TiledLand agents perception and actions are mainly defined regarding the capabil
 
 ## Game - SalesRun
 
-Concurent Sellers game. 
+Concurent Sellers running to visits prospect (potential client...).
+
 Make it as the default/vitrine TiledLand game.
 
+- [ ] Sellers and Prospects from Units and Town from Land.
+- [x] Mission on market place (origin destination)
+- [x] Hacka compatible GameMaster
+- [x] First players and first of documentation.
+- [x] Uncertainty with encumbered tiles
+- [ ] Dedicated documentation on ktorz-net.github.io
+- [ ] Handle several sellers
+- [ ] MultiPlayer version
+- [ ] Multiple mission and seller capacity
+- [ ] encumbered value function of population/directions
+
+
+## Game - Pick n' Del
+
+Multi-Modal (Dynamic) Pick-up and Delivery with hiden random congestion.
 
 ## Game - Chopes
 
@@ -116,22 +132,6 @@ Catch-me if you can, from RIP-Astrid.
 ## Game - Cofee Fleet
 
 Multi-Path planning problem (with uncertainty).
-
-
-## Game - SalesRun
-
-Multi-Modal (Dynamic) Pick-up and Delivery with hiden random congestion.
-
-- [x] Carrier from Agents and World from LAnd.
-- [x] Mission on market place (origin destination)
-- [x] Hacka compatible GameMaster
-- [x] First players and first of documentation.
-- [x] Uncertainty with encumbered tiles
-- [ ] Dedicated documentation on ktorz-net.github.io
-- [ ] Handle seral carriers
-- [ ] MultiPlayer version
-- [ ] Multiple mission and - carrier capacity
-- [ ] encumbered value function of population/directions
 
 
 **-- Board V2.x.x --**

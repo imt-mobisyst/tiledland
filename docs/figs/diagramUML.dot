@@ -1,29 +1,30 @@
 digraph TiledLand {
-    node [shape=record, fontname="Arial"];
-    edge [fontname="Arial", fontsize=10];
+    graph [rankdir=BT, bgcolor="transparent"];
+    node [shape=record, fontname="Arial", fontsize=11];
+    edge [fontname="Arial", fontsize=9];
 
-    // Classes
-    Entity [label="{Entity|- String _name\l- int _group\l- Point _position\l- float _theta\l- Convex _refShape\l- Convex _projShape\l|+ setPose()\l+ renderOn(artist)\l}"];
-    Mobile [label="{Mobile||+ move()\l+ rotate()\l}"];
-    Tile [label="{Tile|- List _adjacencies\l- List _units\l|+ append(entity)\l+ connect(iTo)\l+ renderOn(artist)\l}"];
-    Tabletop [label="{Tabletop|- List _tiles\l- float _epsilon\l|+ fromGridRectangles()\l+ createTile()\l+ tileMoveEntity()\l+ renderOn(artist)\l}"];
-    Land [label="{Land|- Tabletop _tabletop\l- List _bankOfUnits\l- List _actors\l|+ appendActor()\l+ actBodyMove()\l}"];
-    Actor [label="{Actor|- int _id\l- List _bodies\l- Agent _agent\l}"];
-    Agent [label="{Agent|- Body _body\l- Tabletop _tabletop\l- Function _statePs\l|+ perceive()\l+ decide()\l}"];
-    Action [label="{Action|+ int WAIT\l+ int MOVE\l+ int ROTATE\l}"];
+    AbsShaped [label="{AbsShaped|- category, owner, index, name\l|+ shape()\l+ box()\l+ setIdentity()\l}"];
+    Shaped [label="{Shaped|- Convex _shape\l|+ setShape()\l+ translate()\l}"];
+    Unit [label="{Unit|- Convex _outline\l- Point _position\l- float _orientation\l|+ setPose()\l+ outline()\l+ shape()\l}"];
+    Tile [label="{Tile|- List _adjacencies\l- List _units\l|+ appendCenter(unit)\l+ connect(iTo)\l}"];
+    Map [label="{Map|- List _tiles\l- float _epsilon\l|+ initGrid()\l+ createTile()\l+ tileMoveUnit()\l}"];
+    Land [label="{Land|- Map _map\l- List _interfaces\l|+ appendAgent()\l+ actAgentMove()\l}"];
+    Interface [label="{Interface|- Agent _agent\l- List _unitSelectors\l|+ selector(iUnit)\l}"];
+    Agent [label="{Agent|- body, tabletop\l- Function _statePs\l|+ runStateProcessus()\l+ decide()\l}"];
+    Action [label="{Action|+ WAIT = 0\l+ MOVE = 1\l+ ROTATE = 2\l}"];
+    ArtistBasic [label="{ArtistBasic|- paletteTiles, paletteUnits\l|+ drawUnit()\l+ drawTile()\l+ drawMap()\l}"];
 
-    // Inheritance (empty arrow for generalization)
-    Mobile -> Entity [arrowhead=empty];
-    Tile -> Entity [arrowhead=empty];
+    Shaped -> AbsShaped [arrowhead=empty];
+    Unit -> AbsShaped [arrowhead=empty];
+    Tile -> Shaped [arrowhead=empty];
 
-    // Composition/Aggregation
-    Tabletop -> Tile [label="contains (many)", arrowhead=diamond];
-    Land -> Tabletop [label="manages (1)", arrowhead=diamond];
-    Land -> Actor [label="manages (many)", arrowhead=diamond];
-    Actor -> Entity [label="controls (bodies)", arrowhead=diamond];
-    Actor -> Agent [label="driven by (1)", arrowhead=diamond];
-    Tile -> Entity [label="hosts (many)", arrowhead=diamond];
-    
-    // Dependency
-    Agent -> Action [label="decides", style=dashed, arrowhead=vee];
+    Map -> Tile [label="contains", arrowhead=diamond];
+    Tile -> Unit [label="hosts", arrowhead=diamond];
+    Land -> Map [label="manages", arrowhead=diamond];
+    Land -> Interface [label="manages", arrowhead=diamond];
+    Interface -> Agent [label="driven by", arrowhead=diamond];
+    Interface -> Unit [label="selects", style=dashed, arrowhead=vee];
+    Agent -> Action [label="produces", style=dashed, arrowhead=vee];
+    ArtistBasic -> Map [label="draws", style=dashed, arrowhead=vee];
+    ArtistBasic -> Unit [label="draws", style=dashed, arrowhead=vee];
 }

@@ -3,8 +3,9 @@ SalesRun - a HackaGame game
 """
 
 # Game Component:
-from .carrier import Carrier
-from .land    import Land
+from .prospect import Prospect
+from .seller import Seller
+from .town import Town
 
 # Hackagame Game:
 from .master  import GameEngine, GameMaster

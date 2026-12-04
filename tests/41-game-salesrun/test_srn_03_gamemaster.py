@@ -14,7 +14,7 @@ Test - Game Master
 " " "
 
 def test_fast_gamemaster_method():
-    world= srn.World().initGrid( [[0, 0], [0, 0]] )
+    world= srn.Town().initGrid( [[0, 0], [0, 0]] )
     game= srn.GameEngine( world, 1, tic=20 )
 
     assert( len(game._model._units) == 2 )
@@ -42,7 +42,7 @@ def test_fast_gamemaster_method():
     assert world.mission(1).asTuple() == (1, 2, 124, 0)
 
 def test_gamemaster_live_cycle():
-    world= srn.World()
+    world= srn.Town()
     world.initGrid( [[0, 0], [0, 0]] )
     game= srn.GameEngine( world, 1, tic=10 )
 
@@ -61,7 +61,7 @@ def test_gamemaster_live_cycle():
     assert( game.isEnded() )
     
 def test_gamemaster_moves():
-    world= srn.World()
+    world= srn.Town()
     world.initGrid( [[0, 0, 0, -1], [0, -1, 0, 0], [0, 0, 0, 0]] )
     game= srn.GameEngine( world, 1, tic=20 )
     world.teleport( world.agent(1, 1,).tile(), 1 )
@@ -74,19 +74,19 @@ def test_gamemaster_moves():
     refsFile= open( "tests/refs/41.salesrun-master-01.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
-    assert world.carrierTiles(1) == [1]
+    assert world.sellerTiles(1) == [1]
 
     # Turn 1
     game.playerHand(1)
     game.applyAction( "go 6", 1 )
 
-    assert str(world.agent(1, 1)) == "Carrier-1.1 ⌊(-0.18, 2.02), (0.18, 2.38)⌉ |6, 0|"
+    assert str(world.agent(1, 1)) == "Seller-1.1 ⌊(-0.18, 2.02), (0.18, 2.38)⌉ |6, 0|"
 
     game.tic()
     assert world.agent(1, 1).tile() == 4
     assert world.agent(1, 1).mission() == 0
     
-    assert str(world.agent(1, 1)) == "Carrier-1.1 ⌊(-0.18, 0.92), (0.18, 1.28)⌉ |0, 0|"
+    assert str(world.agent(1, 1)) == "Seller-1.1 ⌊(-0.18, 0.92), (0.18, 1.28)⌉ |0, 0|"
 
     world.render()
     shotFile= open( "shot-salesrun.png", mode='rb' ).read()
@@ -100,7 +100,7 @@ def test_gamemaster_moves():
 
     assert world.agent(1, 1).tile() == 4
     assert world.agent(1, 1).mission() == 1
-    assert str(world.agent(1, 1)) == "Carrier-1.1 ⌊(-0.18, 0.92), (0.18, 1.28)⌉ |0, 1|"
+    assert str(world.agent(1, 1)) == "Seller-1.1 ⌊(-0.18, 0.92), (0.18, 1.28)⌉ |0, 1|"
 
     # Turn 3-6
     moves= [12, 3, 3, 6]
@@ -123,7 +123,7 @@ def test_gamemaster_moves():
     assert game.score(1) == 119.0
 
 def test_fast_gamemaster_drawMissions():
-    world= srn.World()
+    world= srn.Town()
     world.initGrid([
         [00, 00, 00, 00],
         [-1, 00, -1, -1],
@@ -164,7 +164,7 @@ def test_fast_gamemaster_drawMissions():
     assert( shotFile == refsFile )
 
 def test_gamemaster_distances_path():
-    world= srn.World()
+    world= srn.Town()
     world.initGrid([
         [00, 00, 00, 00],
         [-1, 00, -1, -1],
@@ -175,8 +175,8 @@ def test_gamemaster_distances_path():
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
 
-    assert game.world().size() == 11
-    assert game.world()._distances == [
+    assert game.town().size() == 11
+    assert game.town()._distances == [
         [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
         [ 1, 0, 1, 2, 3, 2, 4, 3, 4, 5,  5,  6],
         [ 2, 1, 0, 1, 2, 1, 3, 2, 3, 4,  4,  5],
@@ -201,7 +201,7 @@ def test_gamemaster_distances_path():
     )
 
 def test_gamemaster_options():
-    world= srn.World()
+    world= srn.Town()
     world.initGrid([
         [00, 00, 00, 00],  # 1  2  3  4
         [-1, 00, -1, -1],  #    5      
@@ -220,7 +220,7 @@ def test_gamemaster_options():
     #assert master.moveOptions(5, 12) == [(3, 6), (6, 8)]
 
 def test_gamemaster_loops():
-    world= srn.World()
+    world= srn.Town()
     world.initGrid([
         [00, 00, 00, 00],  # 1  2  3  4
         [-1, 00, -1, -1],  #    5      
@@ -230,25 +230,25 @@ def test_gamemaster_loops():
     game= srn.GameEngine( world, 1, tic=10 )
     world.teleport( world.agent(1, 1,).tile(), 1 )
 
-    assert [ game.world().carrierTiles(i) for i in range(2) ] == [[], [1]]
-    assert game.world()._missions  == []
+    assert [ game.town().sellerTiles(i) for i in range(2) ] == [[], [1]]
+    assert game.town()._missions  == []
 
     game.init()
 
-    assert len( game.world()._missions ) == 1
+    assert len( game.town()._missions ) == 1
     assert game.ticCounter() == 10
 
     game.setMoveAction(1, 1, 3)
     game.applyMoveActions()
 
     assert game._tic == 9
-    assert game.world().carrierTiles(1) == [2]
+    assert game.town().sellerTiles(1) == [2]
 
     game.setMoveAction(1, 1, 6)
     game.applyMoveActions()
 
     assert game._tic == 8
-    assert game.world().carrierTiles(1) == [5]
+    assert game.town().sellerTiles(1) == [5]
 
     assert game.playerScore(1) == -2.0
     
@@ -258,6 +258,6 @@ def test_gamemaster_loops():
     game.init()
 
     assert game._tic == 10
-    assert game.world().carrierTiles(1) == [5]
+    assert game.town().sellerTiles(1) == [5]
     assert game.playerScore(1) == 0.0
 """

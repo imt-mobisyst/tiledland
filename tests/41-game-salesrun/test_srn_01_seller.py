@@ -10,9 +10,9 @@ sys.path.insert( 1, workdir )
 import src.tiledland.game.salesrun as srn
 
 """
-Test - Carrier
+Test - Seller
 """
 
-def test_srn_fast_initCarrier():
-    carrier= srn.Carrier()
-    assert str(carrier) == "Car 0-0 ⌊(-0.26, -0.3), (0.3, 0.3)⌉ |0, 0|"
+def test_srn_fast_initSeller():
+    seller= srn.Seller()
+    assert str(seller) == "Seller 0-0 ⌊(-0.26, -0.3), (0.3, 0.3)⌉ |0, 0|"
