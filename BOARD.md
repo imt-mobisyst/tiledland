@@ -118,7 +118,7 @@ Catch-me if you can, from RIP-Astrid.
 Multi-Path planning problem (with uncertainty).
 
 
-## Game - Pick'n Del
+## Game - SalesRun
 
 Multi-Modal (Dynamic) Pick-up and Delivery with hiden random congestion.
 

@@ -1,13 +1,13 @@
 import sys, hacka, tiledland as tild
 
 """
-Test - Pick'n Del Games Class
+Test - SalesRun Games Class
 """
 
 workdir= __file__.split('/tests/')[0]
 sys.path.insert( 1, workdir )
 
-import src.tiledland.game.pickndel as pnd
+import src.tiledland.game.salesrun as srn
 
 """
 Test - Land
@@ -33,8 +33,8 @@ refMatrix= [
     [43, 44, 45, 46, 47,   , 48,   ,   ,   ]
 """
 
-def test_pnd_land():
-    model= pnd.Land( "Cool-Land" )
+def test_srn_land():
+    model= srn.Land( "Cool-Land" )
     assert model.name() == "Cool-Land"
 
     model.initTabletop( tild.Map().initGrid( refMatrix, 0.9, 0.1 ) )
@@ -46,7 +46,7 @@ def test_pnd_land():
     pablo.flip()
 
     shotFile= open( "shot-test.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-map-01.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-map-01.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
     bob= model.popSimpleActor( tild.Agent(), 1 )
@@ -61,12 +61,12 @@ def test_pnd_land():
     pablo.flip()
 
     shotFile= open( "shot-test.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-map-02.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-map-02.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
-def test_pnd_graph():
+def test_srn_graph():
     # Game MoveIt:
-    land= pnd.Land( "Testland", tild.Map().initGrid( refMatrix, 0.9, 0.1 ) )
+    land= srn.Land( "Testland", tild.Map().initGrid( refMatrix, 0.9, 0.1 ) )
     model= land.tabletop()
 
     print( f">>> {model.neighbours(11)}" )
@@ -89,9 +89,9 @@ def test_pnd_graph():
     assert model.clockPosition(11, 3) == 12
     assert model.clockPosition(11, 9) == 11
 
-def test_pnd_withCarrier():
+def test_srn_withCarrier():
     # Game MoveIt:
-    land= pnd.Land( "Testland", tild.Map().initGrid( refMatrix, 0.9, 0.1 ), numberOfActors=2 )
+    land= srn.Land( "Testland", tild.Map().initGrid( refMatrix, 0.9, 0.1 ), numberOfActors=2 )
     tabletop= land.tabletop()
 
     assert land.popSimpleActor(tild.Agent(), 1)  == 1
@@ -143,7 +143,7 @@ def test_pnd_withCarrier():
     pablo.flip()
 
     shotFile= open( "shot-test.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-map-03.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-map-03.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
 
@@ -159,16 +159,16 @@ def test_pnd_withCarrier():
     [43, 44, 45, 46, 47,   , 48,   ,   ,   ]
 """
 
-def test_long_pnd_emcomber():
+def test_long_srn_emcomber():
     # Game MoveIt:
-    model= pnd.Land( numberOfActors=2 )
+    model= srn.Land( numberOfActors=2 )
     model.initGrid( refMatrix, 0.9, 0.1 )
 
     for i in range(1, 49) :
         assert model.encumber(i) == 0.0
 
     # Game MoveIt:
-    model= pnd.Land( numberOfActors=2 )
+    model= srn.Land( numberOfActors=2 )
     encumber= [
         [ 25,  20,  32  ],
         [ 0.6, 0.5, 0.4 ]

@@ -1,21 +1,21 @@
 import sys, hacka, tiledland as tild
 
 """
-Test - Pick'n Del - Hacka Compatibility
+Test - SalesRun - Hacka Compatibility
 """
 
 workdir= __file__.split('/tests/')[0]
 sys.path.insert( 1, workdir )
 
-import src.tiledland.game.pickndel as pnd
+import src.tiledland.game.salesrun as srn
 
 """
 Test - Game Master
 " " "
 
 def test_fast_gamemaster_method():
-    world= pnd.World().initGrid( [[0, 0], [0, 0]] )
-    game= pnd.GameEngine( world, 1, tic=20 )
+    world= srn.World().initGrid( [[0, 0], [0, 0]] )
+    game= srn.GameEngine( world, 1, tic=20 )
 
     assert( len(game._model._units) == 2 )
 
@@ -42,9 +42,9 @@ def test_fast_gamemaster_method():
     assert world.mission(1).asTuple() == (1, 2, 124, 0)
 
 def test_gamemaster_live_cycle():
-    world= pnd.World()
+    world= srn.World()
     world.initGrid( [[0, 0], [0, 0]] )
-    game= pnd.GameEngine( world, 1, tic=10 )
+    game= srn.GameEngine( world, 1, tic=10 )
 
     assert game.init()
     world.setMissions( [(1, 2)] )
@@ -61,17 +61,17 @@ def test_gamemaster_live_cycle():
     assert( game.isEnded() )
     
 def test_gamemaster_moves():
-    world= pnd.World()
+    world= srn.World()
     world.initGrid( [[0, 0, 0, -1], [0, -1, 0, 0], [0, 0, 0, 0]] )
-    game= pnd.GameEngine( world, 1, tic=20 )
+    game= srn.GameEngine( world, 1, tic=20 )
     world.teleport( world.agent(1, 1,).tile(), 1 )
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
 
     world.render()
 
-    shotFile= open( "shot-pickndel.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-master-01.png", mode='rb' ).read()
+    shotFile= open( "shot-salesrun.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-master-01.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
     assert world.carrierTiles(1) == [1]
@@ -89,8 +89,8 @@ def test_gamemaster_moves():
     assert str(world.agent(1, 1)) == "Carrier-1.1 ⌊(-0.18, 0.92), (0.18, 1.28)⌉ |0, 0|"
 
     world.render()
-    shotFile= open( "shot-pickndel.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-master-02.png", mode='rb' ).read()
+    shotFile= open( "shot-salesrun.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-master-02.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
     # Turn 2
@@ -123,35 +123,35 @@ def test_gamemaster_moves():
     assert game.score(1) == 119.0
 
 def test_fast_gamemaster_drawMissions():
-    world= pnd.World()
+    world= srn.World()
     world.initGrid([
         [00, 00, 00, 00],
         [-1, 00, -1, -1],
         [00, 00, 00, 00],
         [00, -1, -1, 00]
     ])
-    game= pnd.GameEngine( world, 1, tic=10 )
+    game= srn.GameEngine( world, 1, tic=10 )
     world.teleport( world.agent(1, 1,).tile(), 1 )
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
 
     world.render()
-    shotFile= open( "shot-pickndel.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-master-03.png", mode='rb' ).read()
+    shotFile= open( "shot-salesrun.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-master-03.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
     world.updateMission(1, 4, 5, 10, 1)
 
     world.render()
-    shotFile= open( "shot-pickndel.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-master-04.png", mode='rb' ).read()
+    shotFile= open( "shot-salesrun.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-master-04.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
     world.updateMission(1, 0, 5, 0, 1)
 
     world.render()
-    shotFile= open( "shot-pickndel.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-master-05.png", mode='rb' ).read()
+    shotFile= open( "shot-salesrun.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-master-05.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
     world.updateMission(2, 7, 8, 10, 1)
@@ -159,19 +159,19 @@ def test_fast_gamemaster_drawMissions():
     world.addMission(3, 6, 12)
     
     world.render()
-    shotFile= open( "shot-pickndel.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.pickndel-master-06.png", mode='rb' ).read()
+    shotFile= open( "shot-salesrun.png", mode='rb' ).read()
+    refsFile= open( "tests/refs/41.salesrun-master-06.png", mode='rb' ).read()
     assert( shotFile == refsFile )
 
 def test_gamemaster_distances_path():
-    world= pnd.World()
+    world= srn.World()
     world.initGrid([
         [00, 00, 00, 00],
         [-1, 00, -1, -1],
         [00, 00, 00, 00],
         [00, -1, -1, 00]
     ])
-    game= pnd.GameEngine( world, 1, tic=10 )
+    game= srn.GameEngine( world, 1, tic=10 )
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
 
@@ -201,14 +201,14 @@ def test_gamemaster_distances_path():
     )
 
 def test_gamemaster_options():
-    world= pnd.World()
+    world= srn.World()
     world.initGrid([
         [00, 00, 00, 00],  # 1  2  3  4
         [-1, 00, -1, -1],  #    5      
         [00, 00, 00, 00],  # 6  7  8  9
         [00, -1, -1, 00]   #10       13
     ])
-    game= pnd.GameEngine( world, 1, tic=10 )
+    game= srn.GameEngine( world, 1, tic=10 )
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
 
@@ -220,14 +220,14 @@ def test_gamemaster_options():
     #assert master.moveOptions(5, 12) == [(3, 6), (6, 8)]
 
 def test_gamemaster_loops():
-    world= pnd.World()
+    world= srn.World()
     world.initGrid([
         [00, 00, 00, 00],  # 1  2  3  4
         [-1, 00, -1, -1],  #    5      
         [00, 00, 00, 00],  # 6  7  8  9
         [00, -1, -1, 00]   #10       13
     ])
-    game= pnd.GameEngine( world, 1, tic=10 )
+    game= srn.GameEngine( world, 1, tic=10 )
     world.teleport( world.agent(1, 1,).tile(), 1 )
 
     assert [ game.world().carrierTiles(i) for i in range(2) ] == [[], [1]]

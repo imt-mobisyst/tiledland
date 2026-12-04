@@ -1,24 +1,24 @@
 import sys, hacka, tiledland as tild
 
 """
-Test - Pick'n Del - Hacka Compatibility
+Test - SalesRun - Hacka Compatibility
 """
 
 workdir= __file__.split('/tests/')[0]
 sys.path.insert( 1, workdir )
 
-import src.tiledland.game.pickndel as pnd
+import src.tiledland.game.salesrun as srn
 
 """
 Test - Players
 " " "
 
 def test_basicBot_wakeUp():
-    world= pnd.World("BasicWorld").initGrid([[0, 0], [0, 0]])
-    game= pnd.GameEngine( world )
+    world= srn.World("BasicWorld").initGrid([[0, 0], [0, 0]])
+    game= srn.GameEngine( world )
     world.teleport( world.agent(1, 1).tile(), 4 )
 
-    bot= pnd.BasicBot()
+    bot= srn.BasicBot()
 
     initDT= game.init( (1, 2) )
     initDT.round(3)
@@ -83,10 +83,10 @@ def test_basicBot_wakeUp():
     assert bot.decide() == "pass"
 
 def test_basicBot_loop():
-    world= pnd.World().initGrid([[0, 0], [0, 0]])
-    game= pnd.GameEngine( world, tic= 10 )
+    world= srn.World().initGrid([[0, 0], [0, 0]])
+    game= srn.GameEngine( world, tic= 10 )
 
-    bot= pnd.BasicBot()
+    bot= srn.BasicBot()
 
     assert game.world().missionIndexes() == []
     assert game.init((1, 2))

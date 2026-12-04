@@ -1,5 +1,5 @@
 """
-Pick'n Del - an HackaGame game 
+SalesRun - a HackaGame game
 """
 
 # Game Component:

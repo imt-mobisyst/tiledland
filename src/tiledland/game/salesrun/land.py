@@ -26,7 +26,7 @@ class Mission:
         return self.start, self.final, self.reward, self.owner
 
 class Land(tild.Land):
-    def __init__(self, name= "Pick'n-Del", tabletop= None, numberOfActors= 14):
+    def __init__(self, name= "SalesRun", tabletop= None, numberOfActors= 14):
         super(Land, self).__init__(
             tabletop,
             bankOfUnits= [

@@ -1,5 +1,5 @@
 """
-Pick'n Delivery - Carrier Class
+SalesRun - Carrier Class
 
 Carrier are mobile units in the land, controled by players.
 """

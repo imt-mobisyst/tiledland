@@ -1,8 +1,8 @@
 #!env python3 
-import sys, json, tiledland.game.pickndel as pnd
+import sys, json, tiledland.game.salesrun as srn
 
 # bot to test :
-bot= pnd.player.ShellPlayer()
+bot= srn.player.ShellPlayer()
 numberOfGames= 1
 
 # Game Configutration :
@@ -33,8 +33,8 @@ for k in conf:
     print( f"- {k}: {valueStr}" )
 
 # Create game nstance :
-world= pnd.World( conf["conf"] ).initGrid( conf["grid"], conf["tileSize"], encumbers=conf["encumbers"] )
-master= pnd.GameMaster( world, tic=conf["tic"] )
+world= srn.World( conf["conf"] ).initGrid( conf["grid"], conf["tileSize"], encumbers=conf["encumbers"] )
+master= srn.GameMaster( world, tic=conf["tic"] )
 
 # Start the numberOfGames games :
 master.testPlayer( bot, numberOfGames )

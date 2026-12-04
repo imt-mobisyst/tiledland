@@ -59,7 +59,7 @@ class ShellPlayer( BasicBot ):
         super().wakeUp(playerId, numberOfPlayers, gameConf)
         self._action= "pass"
         self.model().render()
-        print( f"Output image : ./shot-pickndel.png" )
+        print( f"Output image : ./shot-salesrun.png" )
         print( "New game..." )
         print( "Possible Actions:" )
         print( "   - do missionId" )
