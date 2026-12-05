@@ -1,23 +1,23 @@
-from .geometry import Convex, Point, radian
+from .geometry import convex, Convex, Point, radian
 from .shaped import AbsShaped
 
 class Unit(AbsShaped) :
     # Initialization / Destruction:
     def __init__(self,
-            outline= None, position= None, orientation=0.0,
+            shape= None, position= None, orientation=0.0,
             category=0, owner=0, index=0, name="Unit"):
         super().__init__(category, owner, index, name)
-        if outline is None :
-            outline= Convex().initSquare(1.0)
+        if shape is None :
+            shape= convex.createSquare(1.0)
         if position is None :
             position= Point()
-        self._outline= outline
+        self._shape= shape
         self._position= position
         self._orientation= radian(orientation)
         
     def copy(self):
         cpy= type(self)(
-            self._outline, self._position, self._orientation, 
+            self._shape, self._position, self._orientation, 
             self._category, self._owner, self._index, self._name
         )
         return cpy
@@ -30,21 +30,21 @@ class Unit(AbsShaped) :
         return self._orientation
 
     def radius(self):
-        return self._outline.radius()
+        return self._shape.radius()
     
-    def shape(self):
-        shape= self._outline.copy()
+    def projection(self):
+        shape= self._shape.copy()
         shape.rotate( self.orientation() )
         shape.translate( self.position() )
         return shape
     
     # Accessor: 
-    def outline(self):
-        return self._outline
+    def shape(self):
+        return self._shape
     
     # Construction:
-    def setOutline( self, aConvex):
-        self._outline= aConvex
+    def setShape( self, aConvex):
+        self._shape= aConvex
         return self
 
     def setPosition(self, p):
@@ -60,7 +60,20 @@ class Unit(AbsShaped) :
         self.setOrientation( angle )
         return self
 
-    #transform:
+    # Construction - Classic Shapes
+    def setShapeSquare(self, size= 1.0):
+        self.setShape( convex.createSquare(size) )
+        return self
+
+    def setShapeRegular(self, size= 1.0, numberOfVertex= 6):
+        self.setShape( convex.createRegular(size, numberOfVertex) )
+        return self
+
+    def setShapeArrowTip(self, size= 1.0, theta= 0.0):
+        self.setShape( convex.createArrowTip(size, theta) )
+        return self
+
+    # Transform:
     def rotate(self, angle):
         self.setOrientation( self._orientation+angle )
         return self
@@ -72,7 +85,7 @@ class Unit(AbsShaped) :
 def listOfDefaultUnits(numberOfUnits= 8, unitSize= 0.8):
     names= ['x'] + [ chr( ord('A') + i%26 ) for i in range(numberOfUnits) ]
     return [
-        Unit( Convex().initArrowTip(unitSize), name= names[i] )
+        Unit( convex.createArrowTip(unitSize), name= names[i] )
         for i in range(numberOfUnits)
     ]
 
@@ -83,7 +96,7 @@ def listOfArrowTipUnits(arrowtipSizes, arrowtipAngles= None, names= None):
     if names is None :
         names= ['x'] + [ chr( ord('A') + i%26 ) for i in range(s-1) ]
     return [
-        Unit( Convex().initArrowTip(s).rotate(a), name= n )
+        Unit( convex.createArrowTip(s).rotate(a), name= n )
         for s, a, n in zip( arrowtipSizes, arrowtipAngles, names )
     ]
 

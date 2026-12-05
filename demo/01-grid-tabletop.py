@@ -2,7 +2,7 @@
 import tiledland as tild
 
 # Create a new TiledTabletop as a grid:
-tabletop= tild.Map()
+tabletop= tild.Mosaic()
 tabletop.initGrid(
     [[0, 1, 1, -1, 0, 0, 0, 0],              #  -1 : means no cell at this selector
     [5, -1, 0, 2, 0, -1, 5, 0],              #  0 - n : give the group identifier of the cell to create.

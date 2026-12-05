@@ -25,9 +25,9 @@ The default agent starts in `stateInitialize`, which produces a wait action and 
 An action is an intention; it does not modify the world. The application must read its identifier, determine a destination, verify the rules, and then modify the map. An explicit movement loop can be:
 
 ```python
-from tiledland import Action, Agent, Map, Unit
+from tiledland import Action, Agent, Mosaic, Unit
 
-world = Map().initLine(2)
+world = Mosaic().initLine(2)
 robot = Unit(name="Robot")
 position = world.tileAppendUnit(1, robot)
 agent = Agent(state=lambda current: Action(Action.MOVE, 2))

@@ -5,13 +5,13 @@ Prospects are units representing potential clients in the town.
 """
 
 import tiledland as tild
-from tiledland.geometry import Convex
+from tiledland.geometry import convex, Convex
 
 
 class Prospect(tild.Unit):
     def __init__(
         self,
-        outline=None,
+        shape=None,
         position=None,
         orientation=0.0,
         category=0,
@@ -19,10 +19,10 @@ class Prospect(tild.Unit):
         index=0,
         name="Prospect",
     ):
-        if outline is None:
-            outline = Convex().initRegular(0.4, 8)
+        if shape is None:
+            shape = convex.createRegular(0.4, 8)
         super().__init__(
-            outline,
+            shape,
             position,
             orientation,
             category,

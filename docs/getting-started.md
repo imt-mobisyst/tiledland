@@ -25,12 +25,12 @@ Save this program as `first_scene.py`, then execute it with `python3 first_scene
 ```python
 import tiledland as tild
 
-world = tild.Map().initGrid([
+world = tild.Mosaic().initGrid([
     [0, 0, 1],
     [0, -1, 0],
 ])
 robot = tild.Unit(
-    outline=tild.Convex().initArrowTip(0.6),
+    outline=tild.convex.createArrowTip(0.6),
     owner=1,
     name="Robot",
 )
@@ -52,7 +52,7 @@ Open the SVG in a browser. Positive or zero values in the matrix define tile cat
 ```python
 import tiledland as tild
 
-world = tild.Map().initLine(3)
+world = tild.Mosaic().initLine(3)
 robot = tild.Unit(name="Robot")
 position = world.tileAppendUnit(1, robot)
 

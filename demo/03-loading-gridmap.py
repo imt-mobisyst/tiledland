@@ -14,7 +14,7 @@ radius= 1.5/grid.resolution()
 convexes= grid.makeConvexes(0, radius)
 
 ## Instanciate the tabletop with this layer
-tabletop= tild.Map(convexes)
+tabletop= tild.Mosaic(convexes)
 tild.drawMap( tabletop, "shot-demo.png" )
 
 ## Add obstables (1), but with a finest definition:

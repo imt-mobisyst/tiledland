@@ -1,14 +1,14 @@
 # Land and Agent Interfaces
 
-A `Land` associates a `Map` with a list of `Interface` objects. An interface links an agent to selectors `(tileIndex, unitPosition)` for the units it controls. The units themselves are stored in map tiles.
+A `Land` associates a `Mosaic` with a list of `Interface` objects. An interface links an agent to selectors `(tileIndex, unitPosition)` for the units it controls. The units themselves are stored in map tiles.
 
 ## Adding an Agent
 
 ```python
-from tiledland import Action, Agent, Convex, Land, Map, Unit, drawMap
+from tiledland import Action, Agent, Convex, Land, Mosaic, Unit, drawMap
 
-land = Land(Map().initLine(3))
-robot = Unit(outline=Convex().initArrowTip(0.6), name="Robot")
+land = Land(Mosaic().initLine(3))
+robot = Unit(outline=convex.createArrowTip(0.6), name="Robot")
 agent_id = land.appendAgent(Agent(), tileIds=[1], units=[robot])
 
 assert agent_id == 1
@@ -28,7 +28,7 @@ Use `agentAddUnit(agentId, tileId, unit)` to add a unit later. It returns the ne
 
 Interface 0 is reserved during initialization and refers to the `Land` itself. Added agents receive identifiers starting from 1. Within an interface, `selector(1)` designates the first controlled unit.
 
-A selector is not stored on the `Unit`: its `index()` remains independent metadata. `actAgentMove()` updates the interface selector after a clock-based move. Direct calls to `Map.tileMoveUnit()` do not update any `Land` interface, so the application must synchronize selectors itself.
+A selector is not stored on the `Unit`: its `index()` remains independent metadata. `actAgentMove()` updates the interface selector after a clock-based move. Direct calls to `Mosaic.tileMoveUnit()` do not update any `Land` interface, so the application must synchronize selectors itself.
 
 `agentUnit(agentId, unitId)` resolves a controlled unit. `interfaces()`, `interface(id)`, `agents()`, and `allUnits()` provide access to the model.
 

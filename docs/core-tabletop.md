@@ -1,24 +1,24 @@
 # Tiles and Maps
 
-`Tile` inherits from `Shaped` and adds directed adjacencies and a collection of hosted units. `Map` gathers tiles and provides operations on their graph and content. `Map` replaces the former `Tabletop` name.
+`Tile` inherits from `Shaped` and adds directed adjacencies and a collection of hosted units. `Mosaic` gathers tiles and provides operations on their graph and content. `Mosaic` succeeds the former `Map` and `Tabletop` names.
 
-## Building a Map
+## Building a Mosaic
 
 | Method | Usage |
 | --- | --- |
 | `initLine(size, tileSize=1.0, separation=0.1, connect=True)` | Line of square tiles |
 | `initGrid(matrix, tileSize=1.0, separation=0.1, connect=True)` | Rectangular grid |
 | `initHexa(matrix, tileSize=1.0, separation=0.1, connect=True)` | Hexagonal grid |
-| `fromShapes(shapes, category=0)` | Map built from polygons |
+| `fromShapes(shapes, category=0)` | Mosaic built from polygons |
 | `createTile(shape, category=0)` | Add a tile from a copied polygon |
 | `appendTile(tile)` | Append an existing tile and assign its index |
 
 Initialization methods replace existing tiles. `fromShapes()` does not automatically build connections. In grid matrices, `-1` creates no tile; other values become tile categories.
 
 ```python
-from tiledland import Map
+from tiledland import Mosaic
 
-world = Map().initHexa([[0, 0], [0, -1]])
+world = Mosaic().initHexa([[0, 0], [0, -1]])
 assert world.numberOfTiles() == 3
 for tile in world.tiles():
     print(tile.index(), tile.adjacencies())
@@ -29,9 +29,9 @@ for tile in world.tiles():
 `connect(a, b)` creates a directed connection from `a` to `b`. To allow both directions, also add `connect(b, a)`.
 
 ```python
-from tiledland import Map
+from tiledland import Mosaic
 
-world = Map().initLine(2, connect=False)
+world = Mosaic().initLine(2, connect=False)
 world.connect(1, 2)
 assert world.isEdge(1, 2)
 assert not world.isEdge(2, 1)
@@ -45,9 +45,9 @@ world.connect(2, 1)
 ## Tile Content
 
 ```python
-from tiledland import Map, Unit
+from tiledland import Mosaic, Unit
 
-world = Map().initLine(2)
+world = Mosaic().initLine(2)
 robot = Unit(name="Robot")
 position = world.tileAppendUnit(1, robot)
 assert world.unit(1, position) is robot
@@ -63,7 +63,7 @@ assert world.numberOfUnits() == 0
 - `tileMoveUnit(i, position, target)` moves and centers a unit, then returns its new position. It does not validate the graph edge.
 - `clearUnits()` removes every unit without changing tiles or connections.
 
-Tile and unit positions start at **1**. Validate identifiers before accessing collections: `Map.tile()` and `Tile.unit()` do not perform validity checks, and a zero index would select the last element through Python indexing.
+Tile and unit positions start at **1**. Validate identifiers before accessing collections: `Mosaic.tile()` and `Tile.unit()` do not perform validity checks, and a zero index would select the last element through Python indexing.
 
 `tiles()`, `units()`, and `adjacencies()` expose mutable internal collections. Modifying them directly can desynchronize counters or agent selectors; prefer model operations.
 

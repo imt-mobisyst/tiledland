@@ -26,7 +26,7 @@ pytest -k "not long" # skip tests marked as long by their names
 
 The `demo` directory includes simple examples for _TiledLand_. Most demonstrations generate a `shot-demo.png` file. Some still target earlier APIs; use the [getting started guide](https://imt-mobisyst.github.io/tiledland/getting-started/) for a validated example.
 
-The current core uses `Unit`, `Map`, `Land`, and `ArtistBasic`. Model objects are rendered with `drawUnit()` or `drawMap()` rather than their own `renderOn()` methods.
+The current core uses `Unit`, `Mosaic`, `Land`, and `ArtistBasic`. Model objects are rendered with `drawUnit()` or `drawMap()` rather than their own `renderOn()` methods.
 
 ## Documentation
 
@@ -37,4 +37,4 @@ python3 -m pip install -r requirements-docs.txt
 python3 -m mkdocs serve
 ```
 
-The site includes a quick start, the current `Unit`/`Map` API, rendering, agent interfaces, known limitations, and the status of the experimental SalesRun game.
+The site includes a quick start, the current `Unit`/`Mosaic` API, rendering, agent interfaces, known limitations, and the status of the experimental SalesRun game.

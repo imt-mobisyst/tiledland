@@ -10,8 +10,9 @@ Type of changes: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed** 
 - SalesRun `Prospect` unit and dedicated documentation.
 
 ### Changed
+- Renamed the core `Map` class and `map.py` module to `Mosaic` and `mosaic.py`.
 - Renamed SalesRun `Carrier` and SalesRun-specific `Land` concepts to `Seller` and `Town`.
-- Updated documentation examples and API references for `Unit`, `Map`, `Land`, and `ArtistBasic`.
+- Updated documentation examples and API references for `Unit`, `Mosaic`, `Land`, and `ArtistBasic`.
 
 ## [0.2.1] - 2026-11-11
 

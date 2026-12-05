@@ -5,9 +5,9 @@
 ## Simple Export
 
 ```python
-from tiledland import Map, drawMap
+from tiledland import Mosaic, drawMap
 
-world = Map().initGrid([[0, 1], [2, 0]])
+world = Mosaic().initGrid([[0, 1], [2, 0]])
 drawMap(world, "map.svg", 640, 480)
 drawMap(world, "map.png", 640, 480)
 ```
@@ -17,9 +17,9 @@ Dimensions are in pixels. Explicitly choose a `.svg` or `.png` extension. Export
 ## Rendering Control
 
 ```python
-from tiledland import Map, artist
+from tiledland import Mosaic, artist
 
-world = Map().initLine(3)
+world = Mosaic().initLine(3)
 painter = artist.openSVG("detail.svg", 800, 300)
 painter.fit(world)
 painter.drawMap(world)

@@ -8,7 +8,7 @@ SVG support does not import Cairo in its main rendering path, but the standard p
 
 ## Why does an old example call a missing class or method?
 
-`Entity` and `Mobile` were replaced by `Unit`, and `Tabletop` by `Map`. Rendering moved from `render()`/`renderOn()` methods on model objects to `ArtistBasic`. Some demonstrations and SalesRun files still target an earlier API. Start with the [getting started guide](getting-started.md) and the [practical reference](api.md).
+`Entity` and `Mobile` were replaced by `Unit`; `Tabletop`, then `Map`, were renamed `Mosaic`. Rendering moved from `render()`/`renderOn()` methods on model objects to `ArtistBasic`. Some demonstrations and SalesRun files still target an earlier API. Start with the [getting started guide](getting-started.md) and the [practical reference](api.md).
 
 ## What does `tileAppendUnit()` return?
 

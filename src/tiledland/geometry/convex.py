@@ -23,43 +23,6 @@ class Convex():
         self._points= [ p.copy() for p in aConvex.points() ]
         return self
     
-    def initSquare(self, size):
-        demi= size*0.5
-        self._points= [
-            Point( -demi, -demi ),
-            Point( -demi, +demi ),
-            Point( +demi, +demi ),
-            Point( +demi, -demi )
-        ]
-        return self
-
-    def initRegular(self, size, numberOfVertex= 6):
-        radius= size*0.5
-        self._points= []
-        delta= math.pi/(numberOfVertex/2)
-        angle= math.pi  - delta/2
-        delta= math.pi/(numberOfVertex/2)
-        for i in range(numberOfVertex) :
-            p= Point( math.cos(angle)*radius, math.sin(angle)*radius)
-            self._points.append(p)
-            angle+= -delta
-        self._points= self.center().sortRadial( self._points )
-        return self
-    
-    def initArrowTip(self, size, theta= 0.0):
-        radius= size*0.5
-        pi5o6= 5 * math.pi / 6.0
-        xpi5o6, ypi5o6= math.cos(pi5o6)*radius, math.sin(pi5o6)*radius
-        self._points= [
-            Point( xpi5o6, -ypi5o6 ),
-            Point( xpi5o6, ypi5o6 ),
-            Point( 0.0, radius ),
-            Point( radius, 0.0 ),
-            Point( 0.0, -radius )
-        ]
-        self.rotate(theta)
-        return self
-
     def forcePoints(self, points):
         self._points= points
         return self
@@ -326,3 +289,43 @@ class Convex():
             for x, y in zip( values[::2], values[1::2] )
         ]
         return self
+
+def createSquare(size= 1.0):
+    conv= Convex()
+    demi= size*0.5
+    conv._points= [
+        Point( -demi, -demi ),
+        Point( -demi, +demi ),
+        Point( +demi, +demi ),
+        Point( +demi, -demi )
+    ]
+    return conv
+
+def createRegular(size= 1.0, numberOfVertex= 6):
+    conv= Convex()
+    radius= size*0.5
+    conv._points= []
+    delta= math.pi/(numberOfVertex/2)
+    angle= math.pi  - delta/2
+    delta= math.pi/(numberOfVertex/2)
+    for i in range(numberOfVertex) :
+        p= Point( math.cos(angle)*radius, math.sin(angle)*radius)
+        conv._points.append(p)
+        angle+= -delta
+    conv._points= conv.center().sortRadial( conv._points )
+    return conv
+
+def createArrowTip(size= 1.0, theta= 0.0):
+    conv= Convex()
+    radius= size*0.5
+    pi5o6= 5 * math.pi / 6.0
+    xpi5o6, ypi5o6= math.cos(pi5o6)*radius, math.sin(pi5o6)*radius
+    conv._points= [
+        Point( xpi5o6, -ypi5o6 ),
+        Point( xpi5o6, ypi5o6 ),
+        Point( 0.0, radius ),
+        Point( radius, 0.0 ),
+        Point( 0.0, -radius )
+    ]
+    conv.rotate(theta)
+    return conv

@@ -21,7 +21,7 @@ The name `lenght()` corresponds to the current spelling of the API. `Point` spec
 ```python
 from tiledland import Convex, Point
 
-carre = Convex().initSquare(2.0)
+carre = convex.createSquare(2.0)
 assert carre.isIncludingPoint(Point(0.0, 0.0))
 copie = carre.copy()
 copie.translate(Point(3.0, 0.0))

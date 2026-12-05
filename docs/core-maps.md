@@ -3,10 +3,10 @@
 ## Building from a Grid
 
 ```python
-from tiledland import Grid, Map, Point, drawMap
+from tiledland import Grid, Mosaic, Point, drawMap
 
 grid = Grid([[0, 0, 1], [0, 0, 1]], Point(0.0, 0.0), 0.5)
-world = Map().fromGridConvexes(
+world = Mosaic().fromGridConvexes(
     grid, tileSize=1.0, minSizeRatio=0.1, pixelValues=[0]
 )
 assert world.numberOfTiles() > 0
@@ -17,14 +17,14 @@ drawMap(world, "map.svg", 600, 400)
 
 ## Importing ROS-type Maps
 
-Explicitly import the loader and use `Map` for conversion:
+Explicitly import the loader and use `Mosaic` for conversion:
 
 ```python
-from tiledland import Map
+from tiledland import Mosaic
 from tiledland.interface.ros import loadGridMap
 
 grid = loadGridMap("tests/rsc", "small-map.yaml")
-world = Map().fromGridConvexes(grid, tileSize=1.0, pixelValues=[0])
+world = Mosaic().fromGridConvexes(grid, tileSize=1.0, pixelValues=[0])
 assert world.numberOfTiles() > 0
 ```
 

@@ -5,7 +5,7 @@ import streamlit as st
 import tiledland as tild
 
 # Create a new TiledTabletop as a grid:
-tabletop= tild.Map()
+tabletop= tild.Mosaic()
 tabletop.initGrid(
     [[0, 1, 1, -1, 0, 0, 0, 0],              #  -1 : means no cell at this selector
     [5, -1, 0, 2, 0, -1, 5, 0],              #  0 - n : give the group identifier of the cell to create.
@@ -19,7 +19,7 @@ tabletop.connectAllDistance( 1.2 )
 
 # Add some objects on the tabletop:
 def newAgent( identifier, group ):
-    return tild.Agent( identifier, group, shape=tild.Convex().initRegular(0.7, 6) )
+    return tild.Agent( identifier, group, shape=tild.convex.createRegular(0.7, 6) )
 
 tabletop.setAgentFactory( newAgent )
 

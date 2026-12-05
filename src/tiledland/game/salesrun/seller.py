@@ -5,13 +5,13 @@ Sellers are mobile units in the town, controlled by players.
 """
 
 import tiledland as tild
-from tiledland.geometry import Convex
+from tiledland.geometry import convex, Convex
 
 
 class Seller(tild.Unit):
     def __init__(self, owner=0, enclave=0, index=0, name="Seller", mission=0):
         super().__init__(
-            Convex().initArrowTip(0.6),
+            convex.createArrowTip(0.6),
             category=enclave,
             owner=owner,
             index=index,
@@ -29,7 +29,7 @@ class Seller(tild.Unit):
             mission=self._mission,
         )
         super(Seller, cpy).__init__(
-            self._outline,
+            self._shape,
             self._position,
             self._orientation,
             self._category,

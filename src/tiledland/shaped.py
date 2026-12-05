@@ -1,8 +1,8 @@
 import math
-from .geometry import Box, Convex, Point
+from .geometry import Box, Point, convex, Convex
 
-#_defaultOutline= Convex().initRegular(1.0, 3)
-_defaultOutline= Convex().initSquare(1.0)
+#_defaultOutline= convex.createRegular(1.0, 3)
+_defaultOutline= convex.createSquare(1.0)
 
 class AbsShaped :
     # Constructor
@@ -22,7 +22,10 @@ class AbsShaped :
     def radius(self):
         assert( "Should be implemented, and return a positive value" == False )
 
-    def shape(self):
+    #def shape(self):
+    #    assert( "Should be implemented, and return a geometry::Convex" == False )
+
+    def projection(self):
         assert( "Should be implemented, and return a geometry::Convex" == False )
 
     # Who is Accessor:
@@ -40,7 +43,7 @@ class AbsShaped :
 
     # Derivated Accessor : 
     def box(self):
-        return self.shape().box()
+        return self.projection().box()
 
     # Construction:
     def setCategory(self, aCategory):
@@ -68,8 +71,8 @@ class AbsShaped :
     def centerDistance(self, another):
         return self.position().distance( another.position() )
 
-    def shapeDistance(self, another):
-        return self.shape().distance( another.shape() )
+    def distance(self, another):
+        return self.projection().distance( another.projection() )
 
     # test : 
     def isValidShaped(self):
@@ -78,7 +81,7 @@ class AbsShaped :
             self.orientation()
             self.box()
             self.radius()
-            self.shape()
+            self.projection()
         except:
             return False
         return True
@@ -119,7 +122,7 @@ class Rectangle(AbsShaped) :
     def radius(self):
         return math.sqrt( self._halfWidth*self._halfWidth + self._halfHeight*self._halfHeight )
     
-    def shape(self):
+    def projection(self):
         x, y= self._position.asTuple()
         x1= x-self._halfWidth
         y1= y-self._halfHeight
@@ -143,7 +146,7 @@ class Shaped(AbsShaped):
             category=0, owner=0, index=0, name="Shaped"):
         super().__init__(category, owner, index, name)
         if shape is None :
-            shape= Convex().initSquare(1.0)
+            shape= convex.createSquare(1.0)
         self._shape= shape
 
     # Shape Accessor:
@@ -156,7 +159,7 @@ class Shaped(AbsShaped):
     def radius(self):
         return self._shape.radius()
         
-    def shape(self):
+    def projection(self):
         return self._shape
     
     # Construction:

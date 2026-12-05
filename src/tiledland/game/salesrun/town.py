@@ -40,7 +40,7 @@ class Town(tild.Land):
         return self
 
     def initGrid(self, matrix, tileSize= 1.0, separation=0.1, encumber= None):
-        self.initTabletop( tild.Map().initGrid(matrix, tileSize, separation, True) )
+        self.initTabletop( tild.Mosaic().initGrid(matrix, tileSize, separation, True) )
         if not encumber is None :
             for t, v in zip( encumber[0], encumber[1] ) :
                 self.setEncumber(t, v)

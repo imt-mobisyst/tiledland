@@ -252,7 +252,7 @@ class ArtistBasic(Artist):
         return self._paletteUnits[ aUnit.owner()%l ]
         
     def drawUnit(self, aUnit):
-        self.fillConvex( aUnit.shape(), self.unitBrush(aUnit) )
+        self.fillConvex( aUnit.projection(), self.unitBrush(aUnit) )
         return self
     
     def tagUnit(self, aUnit, text):
@@ -269,7 +269,7 @@ class ArtistBasic(Artist):
         return self._paletteTiles[ aTile.category()%l ]
         
     def drawTile(self, aTile):
-        self.drawConvex( aTile.shape(), self.tileBrush(aTile) )
+        self.drawConvex( aTile.projection(), self.tileBrush(aTile) )
         return self
     
     def tagTile(self, aTile, text):

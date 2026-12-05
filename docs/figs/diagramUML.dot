@@ -3,12 +3,12 @@ digraph TiledLand {
     node [shape=record, fontname="Arial", fontsize=11];
     edge [fontname="Arial", fontsize=9];
 
-    AbsShaped [label="{AbsShaped|- category, owner, index, name\l|+ shape()\l+ box()\l+ setIdentity()\l}"];
+    AbsShaped [label="{AbsShaped|- category, owner, index, name\l|+ projection()\l+ box()\l+ setIdentity()\l}"];
     Shaped [label="{Shaped|- Convex _shape\l|+ setShape()\l+ translate()\l}"];
-    Unit [label="{Unit|- Convex _outline\l- Point _position\l- float _orientation\l|+ setPose()\l+ outline()\l+ shape()\l}"];
+    Unit [label="{Unit|- Convex _outline\l- Point _position\l- float _orientation\l|+ setPose()\l+ outline()\l+ projection()\l}"];
     Tile [label="{Tile|- List _adjacencies\l- List _units\l|+ appendCenter(unit)\l+ connect(iTo)\l}"];
-    Map [label="{Map|- List _tiles\l- float _epsilon\l|+ initGrid()\l+ createTile()\l+ tileMoveUnit()\l}"];
-    Land [label="{Land|- Map _map\l- List _interfaces\l|+ appendAgent()\l+ actAgentMove()\l}"];
+    Mosaic [label="{Mosaic|- List _tiles\l- float _epsilon\l|+ initGrid()\l+ createTile()\l+ tileMoveUnit()\l}"];
+    Land [label="{Land|- Mosaic _map\l- List _interfaces\l|+ appendAgent()\l+ actAgentMove()\l}"];
     Interface [label="{Interface|- Agent _agent\l- List _unitSelectors\l|+ selector(iUnit)\l}"];
     Agent [label="{Agent|- body, tabletop\l- Function _statePs\l|+ runStateProcessus()\l+ decide()\l}"];
     Action [label="{Action|+ WAIT = 0\l+ MOVE = 1\l+ ROTATE = 2\l}"];
@@ -18,13 +18,13 @@ digraph TiledLand {
     Unit -> AbsShaped [arrowhead=empty];
     Tile -> Shaped [arrowhead=empty];
 
-    Map -> Tile [label="contains", arrowhead=diamond];
+    Mosaic -> Tile [label="contains", arrowhead=diamond];
     Tile -> Unit [label="hosts", arrowhead=diamond];
-    Land -> Map [label="manages", arrowhead=diamond];
+    Land -> Mosaic [label="manages", arrowhead=diamond];
     Land -> Interface [label="manages", arrowhead=diamond];
     Interface -> Agent [label="driven by", arrowhead=diamond];
     Interface -> Unit [label="selects", style=dashed, arrowhead=vee];
     Agent -> Action [label="produces", style=dashed, arrowhead=vee];
-    ArtistBasic -> Map [label="draws", style=dashed, arrowhead=vee];
+    ArtistBasic -> Mosaic [label="draws", style=dashed, arrowhead=vee];
     ArtistBasic -> Unit [label="draws", style=dashed, arrowhead=vee];
 }

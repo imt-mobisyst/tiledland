@@ -2,7 +2,7 @@
 
 SalesRun is an experimental Hacka-based game located in `src/tiledland/game/salesrun/`. Sellers move through a town to complete missions between tiles. The domain model now uses the names **`Seller`**, **`Prospect`**, and **`Town`**, replacing the former `Carrier` and SalesRun-specific `Land` names.
 
-> **Migration status:** `Seller` and `Prospect` are usable `Unit` subclasses. `Town` still calls removed `Land` APIs and cannot currently be instantiated. Consequently, `GameEngine`, `GameMaster`, the players, and `launch/salesrun.py` remain under migration and are not presented here as a runnable quick start.
+> **Migration status:** `Seller` and `Prospect` are usable `Unit` subclasses. `Town` can be instantiated and initialized with `initMap()`. Other old APIs remain, including `initGrid()` calling the removed `initTabletop()` method. Consequently, `GameEngine`, `GameMaster`, the players, and `launch/salesrun.py` remain experimental and are not presented here as a runnable quick start.
 
 ## Seller and Prospect Units
 
@@ -54,7 +54,7 @@ The game engine's text protocol recognizes:
 
 ## Configuration and Tests
 
-JSON examples are available in `launch/conf-srn-*.json`; they describe a grid, tile size, encumbrance values, and a number of turns. The launcher and these examples should be revalidated after `Town` is ported to `Map`/`Land`.
+JSON examples are available in `launch/conf-srn-*.json`; they describe a grid, tile size, encumbrance values, and a number of turns. The launcher and these examples should be revalidated after the remaining `Town` migration to `Mosaic`/`Land`.
 
 Focused tests are in `tests/41-game-salesrun/`:
 
@@ -63,4 +63,4 @@ pytest -q tests/41-game-salesrun/test_srn_01_prospect.py
 pytest -q tests/41-game-salesrun/test_srn_01_seller.py
 ```
 
-The complete SalesRun suite currently contains failures related to the unfinished `Town` migration. See [known limits](limitations.md).
+The non-long SalesRun tests pass against the local sources. The complete game loop and long tests still require validation after the remaining migration work. See [known limits](limitations.md).

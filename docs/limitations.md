@@ -17,13 +17,13 @@ This page describes important limits in the current source. It is not a list of 
 - `Unit.copy()` shares outline and position references. Copy those objects explicitly for independent units.
 - `Tile.copy()` does not return the copy and has incomplete unit bookkeeping; do not use it as a deep copy.
 - `Tile.setIndex()` calls the missing `Unit.setEnclave()` method when the tile contains units. Operations that reindex populated tiles can therefore fail.
-- `Map.tileOrientUnit()` and `Map.tileRotateUnit()` ignore the requested unit position and always select the first unit in the tile. `Land` movement and orientation actions inherit this limitation.
+- `Mosaic.tileOrientUnit()` and `Mosaic.tileRotateUnit()` ignore the requested unit position and always select the first unit in the tile. `Land` movement and orientation actions inherit this limitation.
 - `tileAppendUnit()`, `tileRemoveUnit()`, and `tileMoveUnit()` manage positions in a tile, not the separate `Unit.index()` metadata.
-- Core `Unit`, `Tile`, `Map`, and `Land` classes do not currently provide the old `DataTree` serialization API.
+- Core `Unit`, `Tile`, `Mosaic`, and `Land` classes do not currently provide the old `DataTree` serialization API.
 
 ## SalesRun Migration
 
-`Seller` and `Prospect` derive from `Unit`, but `Town` still passes the removed `bankOfUnits` argument to `Land` and calls other old APIs. `Town` construction currently fails, blocking the complete game loop and launcher. `Prospect` is not yet integrated into missions or rendering. See the [SalesRun page](salesrun.md).
+`Seller` and `Prospect` derive from `Unit`. `Town` now supports the current `Land` constructor and `initMap()`, but its migration remains incomplete: for example, `initGrid()` still calls the removed `initTabletop()` method and other old unit/graph APIs remain. `Prospect` is not yet integrated into missions or rendering. See the [SalesRun page](salesrun.md).
 
 ## Rendering and Interfaces
 
@@ -40,4 +40,4 @@ Several validations rely on `assert`. Python's `-O` option disables them and can
 
 ## Tests
 
-Run `pytest -q -k "not long"` from the repository root. At this documentation update, the core tests pass, while three non-long tests in `tests/41-game-salesrun/test_srn_02_town.py` fail because `Town` uses the obsolete `Land` constructor. Treat these as real migration failures, not expected successes.
+Run `pytest -q -k "not long"` from the repository root after an editable installation. At this documentation update, the suite passes against the local sources: **134 passed, 6 deselected**. Long tests and the complete SalesRun game loop still require separate validation.

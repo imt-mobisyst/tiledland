@@ -21,16 +21,16 @@ The project is used to experiment with geometry, navigation, rendering, and mult
 | `AbsShaped`, `Shaped`, `Rectangle` | Common shaped-object abstractions |
 | `Unit` | Object with an outline, position, and orientation |
 | `Tile` | Shaped area with neighbors and hosted units |
-| `Map` | Collection of tiles, graph operations, and unit movement |
+| `Mosaic` | Collection of tiles, graph operations, and unit movement |
 | `Interface` | Association between an agent and unit selectors |
 | `Land` | A map and its agent interfaces |
 | `Agent`, `Action` | Minimal state-machine and action descriptions |
 | `Artist`, `ArtistBasic` | Drawing primitives and rendering of maps and units |
 
-The former `Entity`, `Mobile`, and `Tabletop` names have been replaced by `Unit` and `Map`. Rendering is performed by an `Artist`; shaped objects no longer provide `render()` or `renderOn()` methods.
+The former `Entity` and `Mobile` classes were replaced by `Unit`; `Tabletop`, then `Map`, were renamed `Mosaic`. Rendering is performed by an `Artist`; shaped objects no longer provide `render()` or `renderOn()` methods.
 
 ## Scope
 
-Scene construction, transformations, graph navigation, and SVG/PNG rendering are covered by tests. The generic `Agent` layer remains partial. Experimental games have their own maturity level: in particular, [SalesRun](salesrun.md) is currently being migrated to the `Unit`, `Map`, and `Land` APIs.
+Scene construction, transformations, graph navigation, and SVG/PNG rendering are covered by tests. The generic `Agent` layer remains partial. Experimental games have their own maturity level: in particular, [SalesRun](salesrun.md) is currently being migrated to the `Unit`, `Mosaic`, and `Land` APIs.
 
 The [geometry](core-geometry.md), [map import](core-maps.md), [serialization and copies](as-serialization.md), [practical reference](api.md), and [known limits](limitations.md) pages complete the journey. The [contribution guide](development.md) explains how to test the project and build this documentation.

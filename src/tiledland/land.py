@@ -1,4 +1,4 @@
-from .map import CLOCK_ANGLE, Map
+from .mosaic import CLOCK_ANGLE, Mosaic
 from .geometry import Convex
 from .unit import Unit
 from .agent import Agent
@@ -34,7 +34,7 @@ class Interface():
 class Land():
     def __init__( self, aMap= None ):
         if aMap is None :
-            aMap= Map()
+            aMap= Mosaic()
         self._map= aMap
         self._interfaces= [ Interface(self) ]
 
@@ -75,7 +75,7 @@ class Land():
         iTile, index= self.interface(iAgent).selector(iUnit)
         return self.map().unit(iTile, index)
 
-    # Map sortcut:
+    # Mosaic sortcut:
     def box(self):
         return self._map.box()
 

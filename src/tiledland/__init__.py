@@ -1,11 +1,11 @@
 # Basement: 
-from .geometry import Point, Line, Box, Convex, Grid
+from .geometry import Point, Line, Box, convex, Convex, Grid
 
 # core components: 
 from .shaped import AbsShaped, Rectangle, Shaped
 from .unit import Unit, listOfDefaultUnits, listOfArrowTipUnits
 from .tile import Tile
-from .map import CLOCK_ANGLE, CLOCK_ANGLES, Map
+from .mosaic import CLOCK_ANGLE, CLOCK_ANGLES, Mosaic
 
 # mas components
 from .agent import Action, Agent
