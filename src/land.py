@@ -37,7 +37,7 @@ class Land():
             mosaic= Mosaic()
         self._mosaic= mosaic
         self._interfaces= [ Interface(self) ]
-        self._footer= 4
+        self._footer= [ "" for _ in  range(4) ]
 
     # Construction: 
     def setMosaic(self, mosaic):
@@ -78,10 +78,13 @@ class Land():
 
     # Accessor Panels:
     def footerSize(self):
+        return len(self._footer)
+
+    def footer(self):
         return self._footer
 
     def margin(self):
-        return (10, 10, 20*self._footer, 10)
+        return (10, 10, 20*self.footerSize(), 10)
 
     # Mosaic sortcut:
     def box(self):
@@ -117,6 +120,12 @@ class Land():
         itf._unitSelectors.append( (iTile, index) )
         return (iTile, index)
     
+    # Footer :
+    def printFooter(self, txt):
+        self._footer.pop(0)
+        self._footer.append(txt)
+        return self
+
     # Agent action execution :
     def actAgentMove(self, iAgent, iUnit, clockDir):
         iTile, index= self.interface(iAgent).selector(iUnit)

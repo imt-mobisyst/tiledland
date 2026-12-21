@@ -61,9 +61,9 @@ def test_fast_artist_box2():
     shotImg= "shot-test.png"
     pablo= tild.artist.openPNG( shotImg, 800, 600 )
     
-    margin= (40, 190, 160, 10)
+    pablo.setMargin((40, 190, 160, 10))
     shape= Convex().fromZipped( [(-1.0, -1.0),  (5.0, -1.0),  (5.0, 5.0),  (-1.0, 5.0)] )
-    pablo.fitBox( shape.box(), margin)
+    pablo.fitBox( shape.box())
 
     pablo.drawMargin()
     pablo.flip()

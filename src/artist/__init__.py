@@ -103,13 +103,15 @@ class Artist():
         self._scale= scale
         return self
     
-    def fit(self, aBoxed):
-        box= aBoxed.box()
-        margin= aBoxed.margin()
-        return self.fitBox(box, margin)
-
-    def fitBox( self, aBox, margin= (0, 0, 0, 0) ):
+    def setMargin(self, margin):
         self._marginTop, self._marginRight, self._marginBottom, self._marginLeft = margin
+        return self
+
+    def fit(self, aBoxed):
+        self.setMargin( aBoxed.margin() )
+        return self.fitBox( aBoxed.box() )
+    
+    def fitBox( self, aBox ):
         minx, miny= aBox.leftFloor().asTuple()
         maxx, maxy= aBox.rightCeiling().asTuple()
         self.setCamera( (minx+maxx)*0.5, (miny+maxy)*0.5 )
@@ -344,9 +346,18 @@ class ArtistBasic(Artist):
         self.drawMosaicUnits(mosaic)
         return self
 
-    def drawLand( self, land ):
+    def drawLand( self, land, brush= Brush() ):
+        self.setMargin( land.margin() )
         self.drawMosaic( land.mosaic() )
-#        self.drawTerminal( land )
+        
+        # footer
+        fx, fy= self._marginLeft, self._support.height() - self._marginBottom +15
+        
+        colors= [ 0x603800 for _ in land.footer() ]
+        colors[-1]= 0x301600
+        for txt, c in zip( land.footer(), colors ) :
+            self.support().write( fx, fy, txt, c, self._fontSize )
+            fy+= 20
         return self
 
 # Quick functions: 
@@ -374,7 +385,9 @@ def openFile(filePath, width, height, artistClass= ArtistBasic):
 def drawUnit(aUnit, filePath="shot-tiledland.png", width= 1600, height= 1200, artistClass= ArtistBasic):
     artist= openFile(filePath, width, height, artistClass)
     
-    artist.fitBox(aUnit.box(), (10, 10, 10, 10))
+
+    artist.setMargin((10, 10, 10, 10))
+    artist.fitBox(aUnit.box())
     artist.drawUnit(aUnit)
     artist.tagUnit(aUnit, aUnit.name())
     artist.flip()
@@ -384,7 +397,8 @@ def drawUnit(aUnit, filePath="shot-tiledland.png", width= 1600, height= 1200, ar
 def drawMosaic(aMosaic, filePath="shot-tiledland.png", width= 1600, height= 1200, artistClass= ArtistBasic):
     artist= openFile(filePath, width, height, artistClass)
     
-    artist.fitBox(aMosaic.box(), (10, 10, 10, 10))
+    artist.setMargin((10, 10, 10, 10))
+    artist.fitBox(aMosaic.box())
     artist.drawMosaic(aMosaic)
     artist.flip()
 
