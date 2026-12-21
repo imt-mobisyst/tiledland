@@ -170,76 +170,51 @@ def test_fast_land_footer():
         [0, -1, 0, 0, 0, -1, -1],      #  
         [0, -1, 0, 0, 0, 0, 0]]  #
     )
-    
-    assert land.footerSize() == 8
+
+    assert land.footerSize() == 4
     assert land.margin() == (10, 10, 80, 10)
     assert [round(x, 2) for x in land.box().asList()] == [-0.43, -0.5, 6.71, 4.68] # (6.71 - -0.43,  4.68 - -0.5) : (7.14, 5,18)
 
     artist= tild.artist.openFile("shot-test.png", 800, 600)
     artist.fit(land)
+
+    artist.tracePolygon( [-0.43, -0.43, 6.71, 6.71], [-0.5, 4.68, 4.68, -0.5] )
+    artist.drawLand(land)
+    artist.drawMargin()
+    artist.drawCircle( 3.14, 2.09, 0.2 )
+    artist.flip()
+    
+    assert artist.margin() == (10, 10, 80, 10)
+    assert artist.frameWidth() == 780
+    assert artist.frameHeight() == 510
+    assert round(artist.scale(), 2) == 98.4
+
+    cx, cy= artist.camera()
+    assert (round(cx, 2), round(cy, 2)) == (3.14, 2.09)
+    assert artist.toFrame(3.14, 2.09) == (400, 265)
+
+    assert land.footer() == ["", "", "", ""]
+
+    land.printFooter("A")
+    assert land.footer() == ["", "", "", "A"]
+
+    for iStr in ["2", "3", "4"] :
+        land.printFooter(iStr)
+
     artist.drawLand(land)
     artist.flip()
 
-    assert round(artist.scale(), 2) == 98.40
-    # 98.40 x (7.14, 5,18) = 702.5, 509,7
-    assert artist.delta() == (0, -70)
-    cx, cy= artist.camera()
-    assert (round(cx, 2), round(cy, 2)) == (3.14, 2.09)
-    assert artist.toFrame(3.14, 2.09) == (0.0, 0.0)
-
-    assert(False)
-
-    bankOfUnits= tild.listOfArrowTipUnits( 
-        [0.4, 0.6, 0.6],
-        [0.0, 3.14, -1.57],
-        ["x", "A", "B"]
-    )
-
-    actor1= land.appendAgent( tild.Agent(), 15, bankOfUnits[1].copy() )
-
-    assert actor1 == 1
-    actor2= land.appendAgent( tild.Agent() )
-
-    assert actor2 == 2
-    assert len( land.interface(2).selectors() ) == 0
-
-    land.agentAddUnit( actor2, 12, bankOfUnits[2].copy() )
+    assert land.footer() == ["A", "2", "3", "4"]
     
-    tild.drawMosaic( land.mosaic(), "shot-test.png", 800, 600 )
+    land.printFooter("An old message")
+    land.printFooter("And a new one")
 
-    assert len( land.interfaces() ) == 3 
-    assert len( land.interface(0).selectors() ) == 0
-    assert len( land.interface(1).selectors() ) == 1
-    assert len( land.interface(2).selectors() ) == 1
+    artist.drawLand(land)
+    artist.flip()
 
-    tild.drawMosaic( land.mosaic(), "shot-test.svg", 800, 600 )
-    assert( open( "shot-test.svg", mode='rb' ).read()
-        == open( "tests/refs/05.02-landpop-01.svg", mode='rb' ).read() )
-
-    land.agentAddUnit( 0, 3, bankOfUnits[0].copy() )
-    land.agentAddUnit( 0, 26, bankOfUnits[0].copy() )
-
-    land.agentAddUnit( actor1, 6, bankOfUnits[1].copy() )
-    land.agentAddUnit( actor1, 10, bankOfUnits[1].copy() )
-    land.agentAddUnit( actor1, 21, bankOfUnits[1].copy() )
-
-    land.agentAddUnit( actor2, 25, bankOfUnits[2].copy() )
-    land.agentAddUnit( actor2, 30, bankOfUnits[2].copy() )
-
-    tild.drawMosaic( land.mosaic(), "shot-test.png", 800, 600 )
-    tild.drawMosaic( land.mosaic(), "shot-test.svg", 800, 600 )
-
-    assert( open( "shot-test.svg", mode='rb' ).read()
-        == open( "tests/refs/05.02-landpop-02.svg", mode='rb' ).read() )
-
-    assert len( land.interfaces() ) == 3 
-    assert len( land.interface(0).selectors() ) == 2
-    assert len( land.interface(1).selectors() ) == 4
-    assert len( land.interface(2).selectors() ) == 3
-
-    assert [ (t) for t, u in land.interface(0).selectors() ] == [3, 26]
-    assert [ (t) for t, u in land.interface(1).selectors() ] == [15, 6, 10 , 21]
-
+    assert( open( "shot-test.png", mode='rb' ).read()
+        == open( "tests/refs/04.02-drawland.png", mode='rb' ).read() )
+    
 
 def test_fast_land_orients():
     land= tild.Land()

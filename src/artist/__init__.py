@@ -89,10 +89,10 @@ class Artist():
         return (self._marginTop, self._marginRight, self._marginBottom, self._marginLeft)
 
     def frameWidth(self):
-        return self._support.width()-(self._marginTop + self._marginBottom)
+        return self._support.width()-(self._marginRight + self._marginLeft)
 
     def frameHeight(self):
-        return self._support.height()-(self._marginRight + self._marginLeft)
+        return self._support.height()-(self._marginTop + self._marginBottom)
 
     # Setters:
     def setCamera( self, x, y ):
@@ -125,19 +125,19 @@ class Artist():
 
     # Transformation World <-> Frame
     def toFrame(self, x, y ):
-        dwidth= self.frameWidth()*0.5
-        dheight= self.frameHeight()*0.5
+        centerx= self.frameWidth()*0.5 + self._marginLeft
+        centery= self.frameHeight()*0.5 + self._marginTop
         dx= (x-self._x)*self._scale
-        dy= (y-self._y)*-self._scale
-        return int(self._marginLeft+dx+dwidth), int(self._marginTop+dy+dheight)
+        dy= (y-self._y)*self._scale
+        return int(centerx+dx), int(centery-dy)
 
     def xListToFrame(self, xs ):
-        dwidth= self.frameWidth()*0.5
-        return [ int(self._marginLeft+(x-self._x)*self._scale + dwidth) for x in xs ]
+        centerx= self.frameWidth()*0.5 + self._marginLeft
+        return [ int(centerx + (x-self._x)*self._scale) for x in xs ]
 
     def yListToFrame(self, ys ):
-        dheight= self.frameHeight()*0.5
-        return [ int(self._marginTop+(y-self._y)*-self._scale + dheight) for y in ys ]
+        centery= self.frameHeight()*0.5 + self._marginTop
+        return [ int(centery + (y-self._y)*-self._scale) for y in ys ]
 
     def toWorld(self, pixx, pixy):
         return 0, 0

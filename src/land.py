@@ -37,7 +37,7 @@ class Land():
             mosaic= Mosaic()
         self._mosaic= mosaic
         self._interfaces= [ Interface(self) ]
-        self._footer= 8
+        self._footer= 4
 
     # Construction: 
     def setMosaic(self, mosaic):
@@ -81,7 +81,7 @@ class Land():
         return self._footer
 
     def margin(self):
-        return (10, 10, 10*self._footer, 10)
+        return (10, 10, 20*self._footer, 10)
 
     # Mosaic sortcut:
     def box(self):
