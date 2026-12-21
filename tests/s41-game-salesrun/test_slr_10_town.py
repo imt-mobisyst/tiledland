@@ -1,4 +1,4 @@
-import sys, hacka 
+import sys, hacka, tiledland as tild
 
 """
 Test - SalesRun Games Class
@@ -7,8 +7,7 @@ Test - SalesRun Games Class
 workdir= __file__.split('/tests/')[0]
 sys.path.insert( 1, workdir )
 
-import src.tiledland as tild
-import src.tiledland.game.salesrun as srn
+import src.tiledland.game.salesrun as slr
 
 """
 Test - Town
@@ -34,23 +33,21 @@ refMatrix= [
     [41, 42, 43, 44, 45,   , 46, 47, 48]
 """
 
-def test_srn_town():
-    model= srn.Town( "SalesTown" )
-    assert model.name() == "SalesTown"
-
-    model.initMap( tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ) )
+def test_slr_town():
+    town= slr.Town( "SalesTown" )
+    town.initialize( tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ) )
 
     pablo= tild.artist.openPNG("shot-test.png", 800, 600)
-    pablo.fitBox( model.mosaic().box(), 10 )
-
-    pablo.drawMosaic( model.mosaic() )
+    pablo.fit(town)
+    pablo.drawLand(town)
     pablo.flip()
+    
+    assert town.name() == "SalesTown"
+    
+    assert( open( "shot-test.png", mode='rb' ).read()
+        == open( "tests/refs/41.salesrun-town-00.png", mode='rb' ).read() )
 
     assert False
-
-    shotFile= open( "shot-test.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.salesrun-map-01.png", mode='rb' ).read()
-    assert( shotFile == refsFile )
 
     """
     bob= model.popSimpleActor( tild.Agent(), 1 )
@@ -69,34 +66,35 @@ def test_srn_town():
     assert( shotFile == refsFile )
     """
 
-def test_srn_graph():
+def test_slr_graph():
     # Game MoveIt:
-    land= srn.Town( "Testland", tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ) )
+    land= slr.Town( "Testland", tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ) )
     model= land.mosaic()
 
-    print( f">>> {model.neighbours(11)}" )
+    tild.drawLand(land, "shot-test.png", 800, 600)
 
-    assert model.adjacencies(11) == [3, 12, 18]
-    assert model.directions(11) == [(0.0, 1.0), (1.0, 0.0), (0.0, -1.0)]
-    assert model.clockDirections(11) == [12, 3, 6]
+    print( f">>> {model.neighbours(10)}" )
 
-    print( model.neighbours(11) )
+    assert model.adjacencies(10) == [3, 11, 17]
+    assert model.directions(10) == [(0.0, 1.0), (1.0, 0.0), (0.0, -1.0)]
+    assert model.clockDirections(10) == [12, 3, 6]
 
-    assert model.neighbours(11) == [(3, (0.0, 1.0), 12), (12, (1.0, 0.0), 3), (18,  (0.0, -1.0), 6)]
+    print( model.neighbours(10) )
+    assert model.neighbours(10) == [(3, (0.0, 1.0), 12), (11, (1.0, 0.0), 3), (17,  (0.0, -1.0), 6)]
     
-    assert model.completeClock(11) == [11,
-                             11, 11, 12, 11, 11, 18,
-                             11, 11, 11, 11, 11,  3 ]
+    assert model.completeClock(10) == [10,
+                             10, 10, 11, 10, 10, 17,
+                             10, 10, 10, 10, 10,  3 ]
     
-    assert model.clockPosition(11, 0) == 11
-    assert model.clockPosition(11, 12) == 3
-    assert model.clockPosition(11, 6) == 18
-    assert model.clockPosition(11, 3) == 12
-    assert model.clockPosition(11, 9) == 11
+    assert model.clockPosition(10, 0) == 10
+    assert model.clockPosition(10, 12) == 3
+    assert model.clockPosition(10, 6) == 17
+    assert model.clockPosition(10, 3) == 11
+    assert model.clockPosition(10, 9) == 10
 
-def test_srn_withSeller():
+def test_slr_withSeller():
     # Game MoveIt:
-    land= srn.Town( "Testland", tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ), numberOfActors=2 )
+    land= slr.Town( "Testland", tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ), numberOfActors=2 )
     tabletop= land.mosaic()
 
     """
@@ -158,16 +156,16 @@ def test_srn_withSeller():
     """
 
 """
-def test_long_srn_emcomber():
+def test_long_slr_emcomber():
     # Game MoveIt:
-    model= srn.Town( numberOfActors=2 )
+    model= slr.Town( numberOfActors=2 )
     model.initGrid( refMatrix, 0.9, 0.1 )
 
     for i in range(1, 49) :
         assert model.encumber(i) == 0.0
 
     # Game MoveIt:
-    model= srn.Town( numberOfActors=2 )
+    model= slr.Town( numberOfActors=2 )
     encumber= [
         [ 25,  20,  32  ],
         [ 0.6, 0.5, 0.4 ]

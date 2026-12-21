@@ -7,15 +7,15 @@ Test - SalesRun - Hacka Compatibility
 workdir= __file__.split('/tests/')[0]
 sys.path.insert( 1, workdir )
 
-import src.tiledland.game.salesrun as srn
+import src.tiledland.game.salesrun as slr
 
 """
 Test - Game Master
 " " "
 
 def test_fast_gamemaster_method():
-    world= srn.Town().initGrid( [[0, 0], [0, 0]] )
-    game= srn.GameEngine( world, 1, tic=20 )
+    world= slr.Town().initGrid( [[0, 0], [0, 0]] )
+    game= slr.GameEngine( world, 1, tic=20 )
 
     assert( len(game._model._units) == 2 )
 
@@ -42,9 +42,9 @@ def test_fast_gamemaster_method():
     assert world.mission(1).asTuple() == (1, 2, 124, 0)
 
 def test_gamemaster_live_cycle():
-    world= srn.Town()
+    world= slr.Town()
     world.initGrid( [[0, 0], [0, 0]] )
-    game= srn.GameEngine( world, 1, tic=10 )
+    game= slr.GameEngine( world, 1, tic=10 )
 
     assert game.init()
     world.setMissions( [(1, 2)] )
@@ -61,9 +61,9 @@ def test_gamemaster_live_cycle():
     assert( game.isEnded() )
     
 def test_gamemaster_moves():
-    world= srn.Town()
+    world= slr.Town()
     world.initGrid( [[0, 0, 0, -1], [0, -1, 0, 0], [0, 0, 0, 0]] )
-    game= srn.GameEngine( world, 1, tic=20 )
+    game= slr.GameEngine( world, 1, tic=20 )
     world.teleport( world.agent(1, 1,).tile(), 1 )
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
@@ -123,14 +123,14 @@ def test_gamemaster_moves():
     assert game.score(1) == 119.0
 
 def test_fast_gamemaster_drawMissions():
-    world= srn.Town()
+    world= slr.Town()
     world.initGrid([
         [00, 00, 00, 00],
         [-1, 00, -1, -1],
         [00, 00, 00, 00],
         [00, -1, -1, 00]
     ])
-    game= srn.GameEngine( world, 1, tic=10 )
+    game= slr.GameEngine( world, 1, tic=10 )
     world.teleport( world.agent(1, 1,).tile(), 1 )
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
@@ -164,14 +164,14 @@ def test_fast_gamemaster_drawMissions():
     assert( shotFile == refsFile )
 
 def test_gamemaster_distances_path():
-    world= srn.Town()
+    world= slr.Town()
     world.initGrid([
         [00, 00, 00, 00],
         [-1, 00, -1, -1],
         [00, 00, 00, 00],
         [00, -1, -1, 00]
     ])
-    game= srn.GameEngine( world, 1, tic=10 )
+    game= slr.GameEngine( world, 1, tic=10 )
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
 
@@ -201,14 +201,14 @@ def test_gamemaster_distances_path():
     )
 
 def test_gamemaster_options():
-    world= srn.Town()
+    world= slr.Town()
     world.initGrid([
         [00, 00, 00, 00],  # 1  2  3  4
         [-1, 00, -1, -1],  #    5      
         [00, 00, 00, 00],  # 6  7  8  9
         [00, -1, -1, 00]   #10       13
     ])
-    game= srn.GameEngine( world, 1, tic=10 )
+    game= slr.GameEngine( world, 1, tic=10 )
     game.init()
     world.setMissions( [(4, 5), (7, 8)] )
 
@@ -220,14 +220,14 @@ def test_gamemaster_options():
     #assert master.moveOptions(5, 12) == [(3, 6), (6, 8)]
 
 def test_gamemaster_loops():
-    world= srn.Town()
+    world= slr.Town()
     world.initGrid([
         [00, 00, 00, 00],  # 1  2  3  4
         [-1, 00, -1, -1],  #    5      
         [00, 00, 00, 00],  # 6  7  8  9
         [00, -1, -1, 00]   #10       13
     ])
-    game= srn.GameEngine( world, 1, tic=10 )
+    game= slr.GameEngine( world, 1, tic=10 )
     world.teleport( world.agent(1, 1,).tile(), 1 )
 
     assert [ game.town().sellerTiles(i) for i in range(2) ] == [[], [1]]

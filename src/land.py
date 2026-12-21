@@ -36,13 +36,18 @@ class Land():
         if mosaic is None :
             mosaic= Mosaic()
         self._mosaic= mosaic
-        self._interfaces= [ Interface(self) ]
-        self._footer= [ "" for _ in  range(4) ]
+        self.clear()
 
     # Construction: 
-    def setMosaic(self, mosaic):
+    def initialize(self, mosaic):
         self._mosaic= mosaic
+        return self.clear()
 
+    def clear(self):
+        self._interfaces= [ Interface(self) ]
+        self._footer= [ "" for _ in  range(4) ]
+        return self
+    
     # Accessor:
     def mosaic(self):
         return self._mosaic

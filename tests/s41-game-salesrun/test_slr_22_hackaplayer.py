@@ -7,18 +7,18 @@ Test - SalesRun - Hacka Compatibility
 workdir= __file__.split('/tests/')[0]
 sys.path.insert( 1, workdir )
 
-import src.tiledland.game.salesrun as srn
+import src.tiledland.game.salesrun as slr
 
 """
 Test - Players
 " " "
 
 def test_basicBot_wakeUp():
-    world= srn.Town("BasicWorld").initGrid([[0, 0], [0, 0]])
-    game= srn.GameEngine( world )
+    world= slr.Town("BasicWorld").initGrid([[0, 0], [0, 0]])
+    game= slr.GameEngine( world )
     world.teleport( world.agent(1, 1).tile(), 4 )
 
-    bot= srn.BasicBot()
+    bot= slr.BasicBot()
 
     initDT= game.init( (1, 2) )
     initDT.round(3)
@@ -83,10 +83,10 @@ def test_basicBot_wakeUp():
     assert bot.decide() == "pass"
 
 def test_basicBot_loop():
-    world= srn.Town().initGrid([[0, 0], [0, 0]])
-    game= srn.GameEngine( world, tic= 10 )
+    world= slr.Town().initGrid([[0, 0], [0, 0]])
+    game= slr.GameEngine( world, tic= 10 )
 
-    bot= srn.BasicBot()
+    bot= slr.BasicBot()
 
     assert game.town().missionIndexes() == []
     assert game.init((1, 2))

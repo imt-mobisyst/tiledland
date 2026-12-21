@@ -1,8 +1,8 @@
 #!env python3 
-import sys, json, tiledland.game.salesrun as srn
+import sys, json, tiledland.game.salesrun as slr
 
 # bot to test :
-bot= srn.player.ShellPlayer()
+bot= slr.player.ShellPlayer()
 numberOfGames= 1
 
 # Game Configutration :
@@ -33,8 +33,8 @@ for k in conf:
     print( f"- {k}: {valueStr}" )
 
 # Create game nstance :
-town= srn.Town( conf["conf"] ).initGrid( conf["grid"], conf["tileSize"], encumbers=conf["encumbers"] )
-master= srn.GameMaster( town, tic=conf["tic"] )
+town= slr.Town( conf["conf"] ).initGrid( conf["grid"], conf["tileSize"], encumbers=conf["encumbers"] )
+master= slr.GameMaster( town, tic=conf["tic"] )
 
 # Start the numberOfGames games :
 master.testPlayer( bot, numberOfGames )

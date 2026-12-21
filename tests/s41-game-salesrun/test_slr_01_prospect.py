@@ -9,11 +9,11 @@ Test - SalesRun Prospect Unit
 workdir = __file__.split('/tests/')[0]
 sys.path.insert(1, workdir)
 
-import src.tiledland.game.salesrun as srn
+import src.tiledland.game.salesrun as slr
 
 
-def test_srn_fast_initProspect():
-    prospect = srn.Prospect(owner=2, category=3, index=4)
+def test_slr_fast_initProspect():
+    prospect = slr.Prospect(owner=2, category=3, index=4)
 
     assert isinstance(prospect, tild.Unit)
     assert prospect.name() == "Prospect"
@@ -25,11 +25,11 @@ def test_srn_fast_initProspect():
     assert prospect.isValidShaped()
 
 
-def test_srn_fast_copyProspect():
-    prospect = srn.Prospect(index=4)
+def test_slr_fast_copyProspect():
+    prospect = slr.Prospect(index=4)
     copied = prospect.copy()
 
-    assert isinstance(copied, srn.Prospect)
+    assert isinstance(copied, slr.Prospect)
     assert copied is not prospect
     assert copied.name() == prospect.name()
     assert copied.index() == prospect.index()
