@@ -1,18 +1,25 @@
 # SVG and PNG Rendering
 
-`Artist` transforms world coordinates into image coordinates and delegates drawing to a support. SVG provides vector output; PNG uses Cairo. `ArtistBasic` adds palettes and knows how to draw tiles, units, and maps.
+`Artist` transforms world coordinates into image coordinates and delegates drawing to a support. SVG provides vector output; PNG uses Cairo. `ArtistBasic` adds palettes and knows how to draw tiles, units, mosaics, and lands.
 
 ## Simple Export
 
 ```python
-from tiledland import Mosaic, drawMap
+from tiledland import Mosaic, drawMosaic
 
 world = Mosaic().initGrid([[0, 1], [2, 0]])
-drawMap(world, "map.svg", 640, 480)
-drawMap(world, "map.png", 640, 480)
+drawMosaic(world, "map.svg", 640, 480)
+drawMosaic(world, "map.png", 640, 480)
 ```
 
-Dimensions are in pixels. Explicitly choose a `.svg` or `.png` extension. Export writes the indicated file and can replace an existing file. Use `drawUnit()` for a single unit.
+Dimensions are in pixels. Explicitly choose a `.svg` or `.png` extension. Export writes the indicated file and can replace an existing file. Use `drawUnit()` for a single unit and `drawLand()` to render a `Land` with its footer margin.
+
+```python
+from tiledland import Land, Mosaic, drawLand
+
+land = Land(Mosaic().initGrid([[0, 1], [2, 0]]))
+drawLand(land, "land.svg", 640, 480)
+```
 
 ## Rendering Control
 
@@ -22,11 +29,13 @@ from tiledland import Mosaic, artist
 world = Mosaic().initLine(3)
 painter = artist.openSVG("detail.svg", 800, 300)
 painter.fit(world)
-painter.drawMap(world)
+painter.drawMosaic(world)
 painter.flip()
 ```
 
-`fit()` adapts framing to the object's bounding box. `drawMap()` draws the network, tiles, and hosted units. `flip()` writes the support output and clears its canvas. Configure a non-empty map before fitting it.
+`fit()` adapts framing to a mosaic or land using its `box()` and `margin()`. `drawMosaic()` draws the network, tiles, and hosted units. `drawLand()` delegates to `drawMosaic(land.mosaic())`. `flip()` writes the support output and clears its canvas. Configure a non-empty mosaic before fitting it.
+
+`Artist.fit()` calls `box()` and `margin()` on the rendered object, so it applies to `Mosaic` and `Land`. `Mosaic.margin()` returns a fixed border, while `Land.margin()` reserves a footer. For a `Unit` or another shaped object that has no `margin()` method, use `fitBox(box, margin)` with an explicit `(top, right, bottom, left)` tuple.
 
 The same control flow works with `artist.openPNG()`. For another output path, instantiate `ArtistBasic`, call `init()` with `artist.SupportSVG` or `artist.supportCairo.SupportPNG`, and finish with `flip()`.
 
@@ -44,7 +53,7 @@ painter = artist.ArtistBasic(
     paletteUnits=[Brush(fill=0x44AA88, stroke=0x114433, width=2)]
 )
 painter.init("robot.svg", 400, 400, artist.SupportSVG)
-painter.fit(robot)
+painter.fitBox(robot.box(), (10, 10, 10, 10))
 painter.drawUnit(robot)
 painter.flip()
 ```

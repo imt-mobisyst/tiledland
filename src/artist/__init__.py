@@ -45,6 +45,10 @@ class Artist():
         # Initialize Frame :
         self._x= 0.0
         self._y= 0.0
+        self._marginTop= 0
+        self._marginRight= 0
+        self._marginBottom= 0
+        self._marginLeft= 0
         self._scale= 100.0
         self.flip()
 
@@ -81,6 +85,15 @@ class Artist():
     def scale( self ):
         return (self._scale)
 
+    def margin( self ):
+        return (self._marginTop, self._marginRight, self._marginBottom, self._marginLeft)
+
+    def frameWidth(self):
+        return self._support.width()-(self._marginTop + self._marginBottom)
+
+    def frameHeight(self):
+        return self._support.height()-(self._marginRight + self._marginLeft)
+
     # Setters:
     def setCamera( self, x, y ):
         self._x, self._y= x, y
@@ -90,11 +103,13 @@ class Artist():
         self._scale= scale
         return self
     
-    def fit(self, aShaped):
-        return self.fitBox(aShaped.box())
+    def fit(self, aBoxed):
+        box= aBoxed.box()
+        margin= aBoxed.margin()
+        return self.fitBox(box, margin)
 
-    def fitBox( self, aBox, marge=10 ):
-        marge= marge*2
+    def fitBox( self, aBox, margin= (0, 0, 0, 0) ):
+        self._marginTop, self._marginRight, self._marginBottom, self._marginLeft = margin
         minx, miny= aBox.leftFloor().asTuple()
         maxx, maxy= aBox.rightCeiling().asTuple()
         self.setCamera( (minx+maxx)*0.5, (miny+maxy)*0.5 )
@@ -102,29 +117,27 @@ class Artist():
         disty= maxy-miny
         ratioX, ratioY= 1.0, 1.0
         if distx != 0.0 :
-           ratioX= (self._support.width()-marge)/distx
+           ratioX= self.frameWidth()/distx
         if disty != 0.0 :
-            ratioY= (self._support.height()-marge)/disty
+            ratioY= self.frameHeight()/disty
         self.setScale( min(ratioX, ratioY) )
         return self
 
-    # Panel managments:
-
     # Transformation World <-> Frame
     def toFrame(self, x, y ):
-        dwidth= self._support.width()*0.5
-        dheight= self._support.height()*0.5
+        dwidth= self.frameWidth()*0.5
+        dheight= self.frameHeight()*0.5
         dx= (x-self._x)*self._scale
         dy= (y-self._y)*-self._scale
-        return dx+dwidth, dy+dheight
+        return int(self._marginLeft+dx+dwidth), int(self._marginTop+dy+dheight)
 
-    def xToFrame(self, x ):
-        dwidth= self._support.width()*0.5
-        return (x-self._x)*self._scale + dwidth
+    def xListToFrame(self, xs ):
+        dwidth= self.frameWidth()*0.5
+        return [ int(self._marginLeft+(x-self._x)*self._scale + dwidth) for x in xs ]
 
-    def yToFrame(self, y ):
-        dheight= self._support.height()*0.5
-        return (y-self._y)*-self._scale + dheight
+    def yListToFrame(self, ys ):
+        dheight= self.frameHeight()*0.5
+        return [ int(self._marginTop+(y-self._y)*-self._scale + dheight) for y in ys ]
 
     def toWorld(self, pixx, pixy):
         return 0, 0
@@ -158,24 +171,24 @@ class Artist():
 
     def tracePolygon( self, coordXs, coordYs, brush= Brush() ):
         self._support.tracePolygon(
-            [ self.xToFrame( x ) for x in coordXs ],
-            [ self.yToFrame( y ) for y in coordYs ],
+            self.xListToFrame(coordXs) ,
+            self.yListToFrame(coordYs) ,
             brush.stroke, brush.width
         )
         return self
 
     def fillPolygon( self, coordXs, coordYs, brush= Brush() ):
         self._support.fillPolygon(
-            [ self.xToFrame( x ) for x in coordXs ],
-            [ self.yToFrame( y ) for y in coordYs ],
+            self.xListToFrame(coordXs) ,
+            self.yListToFrame(coordYs) ,
             brush.fill
         )
         return self
 
     def drawPolygon( self, coordXs, coordYs, brush= Brush() ):
         self._support.drawPolygon(
-            [ self.xToFrame( x ) for x in coordXs ],
-            [ self.yToFrame( y ) for y in coordYs ],
+            self.xListToFrame(coordXs) ,
+            self.yListToFrame(coordYs) ,
             brush.fill, brush.stroke, brush.width
         )
         return self
@@ -193,13 +206,27 @@ class Artist():
 
     # Writting primitives:
     def write( self, x, y, text, brush= Brush() ):
-        self._support.write(
-            self.xToFrame(x), self.yToFrame(y),
+        pixx, pixy= self.toFrame(x, y)
+        self._support.write( pixx, pixy,
             text, brush.stroke, self._fontSize
         )
         return self
 
+    # Panel Control:
+
     # Drawing frame:
+    def drawMargin(self, color=None ):
+        if not color :
+            color= 0x603800
+        
+        width= self._support.width()
+        height= self._support.height()
+        self._support.traceLine( 0, self._marginTop, width, self._marginTop, color, 2 )
+        self._support.traceLine( self._marginLeft, 0, self._marginLeft, height, color, 2 )
+        self._support.traceLine( 0, height-self._marginBottom, width, height-self._marginBottom, color, 2 )
+        self._support.traceLine( width-self._marginRight, 0, width-self._marginRight, height, color, 2 )
+        return self
+    
     def drawFrameGrid( self, step= 1.0, color=None ):
         if not color :
             color= 0x603800
@@ -239,6 +266,7 @@ class Artist():
         ref= self._support.flip()
         self.clear()
         return ref
+
 
 class ArtistBasic(Artist):
     def __init__(self, paletteTiles= _paletteTiles, paletteUnits= _paletteUnits):
@@ -283,26 +311,26 @@ class ArtistBasic(Artist):
         return self
 
     # Artist drawing:
-    def drawMapNetwork( self, aMap ):
-        for tile in aMap.tiles() :
+    def drawMosaicNetwork( self, mosaic ):
+        for tile in mosaic.tiles() :
             cx, cy= tile.position().asTuple()
             self.tracePoint( cx, cy, self.tileBrush(tile) )
-        for fromId, toId in aMap.edges() :
-            tileFrom= aMap.tile( fromId )
+        for fromId, toId in mosaic.edges() :
+            tileFrom= mosaic.tile( fromId )
             fromX, fromY= tileFrom.position().asTuple()
-            toX, toY= aMap.tile( toId ).position().asTuple()
+            toX, toY= mosaic.tile( toId ).position().asTuple()
             self.traceLine( fromX, fromY, toX, toY, self.tileBrush(tileFrom) )
         return self
 
-    def drawMapTiles( self, aMap):
-        for tile in aMap.tiles() :
+    def drawMosaicTiles( self, mosaic):
+        for tile in mosaic.tiles() :
             self.drawTile( tile )
-        for tile in aMap.tiles() :
+        for tile in mosaic.tiles() :
             self.tagTile( tile, str(tile.index()) )
         return self
     
-    def drawMapUnits( self, aMap ):
-        for tile in aMap.tiles() :
+    def drawMosaicUnits( self, mosaic ):
+        for tile in mosaic.tiles() :
             x, y= tile.position().asTuple()
             position= (x+0.1, y+0.1)
             for unit in tile.units() :
@@ -310,10 +338,15 @@ class ArtistBasic(Artist):
                 self.tagUnit(unit, unit.name())
         return self
 
-    def drawMap( self, aMap ):
-        self.drawMapNetwork(aMap)
-        self.drawMapTiles(aMap)
-        self.drawMapUnits(aMap)
+    def drawMosaic( self, mosaic ):
+        self.drawMosaicNetwork(mosaic)
+        self.drawMosaicTiles(mosaic)
+        self.drawMosaicUnits(mosaic)
+        return self
+
+    def drawLand( self, land ):
+        self.drawMosaic( land.mosaic() )
+#        self.drawTerminal( land )
         return self
 
 # Quick functions: 
@@ -341,18 +374,27 @@ def openFile(filePath, width, height, artistClass= ArtistBasic):
 def drawUnit(aUnit, filePath="shot-tiledland.png", width= 1600, height= 1200, artistClass= ArtistBasic):
     artist= openFile(filePath, width, height, artistClass)
     
-    artist.fit(aUnit)
+    artist.fitBox(aUnit.box(), (10, 10, 10, 10))
     artist.drawUnit(aUnit)
     artist.tagUnit(aUnit, aUnit.name())
     artist.flip()
 
     return artist
 
-def drawMap(aUnit, filePath="shot-tiledland.png", width= 1600, height= 1200, artistClass= ArtistBasic):
+def drawMosaic(aMosaic, filePath="shot-tiledland.png", width= 1600, height= 1200, artistClass= ArtistBasic):
     artist= openFile(filePath, width, height, artistClass)
     
-    artist.fit(aUnit)
-    artist.drawMap(aUnit)
+    artist.fitBox(aMosaic.box(), (10, 10, 10, 10))
+    artist.drawMosaic(aMosaic)
+    artist.flip()
+
+    return artist
+
+def drawLand(aLand, filePath="shot-tiledland.png", width= 1600, height= 1200, artistClass= ArtistBasic):
+    artist= openFile(filePath, width, height, artistClass)
+    
+    artist.fit(aLand)
+    artist.drawLand(aLand)
     artist.flip()
 
     return artist

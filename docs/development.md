@@ -4,13 +4,18 @@
 
 | Folder | Content |
 | --- | --- |
-| `src/tiledland/geometry/` | Primitives and grid conversion |
-| `src/tiledland/artist/` | Brushes, artists, and output supports |
-| `src/tiledland/game/` | Experimental scenarios, including SalesRun |
-| `src/tiledland/interface/` | Integrations, including ROS map loading |
+| `src/mosaic.py` | `Mosaic`, the environment representation built from tiles |
+| `src/land.py` | `Land` and agent interfaces around a mosaic |
+| `src/unit.py`, `src/tile.py`, `src/shaped.py` | Units, tiles, and shaped-object abstractions |
+| `src/geometry/` | Primitives and grid conversion |
+| `src/artist/` | Brushes, artists, and output supports |
+| `src/game/` | Experimental scenarios, including SalesRun |
+| `src/interface/` | Integrations, including ROS map loading |
 | `tests/` | Tests and reference resources |
 | `demo/` | Demonstrations, some of which target older APIs |
 | `docs/` | Markdown sources of this site |
+
+The `src/tiledland` symbolic link points back to `src/`, so tests and historical examples can still import `src.tiledland`. New code should use the `src` modules directly.
 
 ## Checks
 

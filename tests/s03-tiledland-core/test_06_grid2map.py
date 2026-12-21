@@ -46,8 +46,8 @@ def test_g2s_makeRectangles_small():
     assert tabletop.size() == i
     assert i == 2
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.06-grid-makeRectangles-small-01.svg" ).read() )
@@ -59,16 +59,16 @@ def test_g2s_makeRectangles_small():
         tabletop.tile(i).projection().round(2)
     assert tabletop.size() == 3
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.06-grid-makeRectangles-small-02.svg" ).read() )
 
     tabletop.connectAllClose( grid.resolution() )
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.06-grid-makeRectangles-small-03.svg" ).read() )
@@ -80,8 +80,8 @@ def test_g2s_makeRectangles_small():
     for t in tabletop.tiles() :
         t.projection().round(2)
     
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.06-grid-makeRectangles-small-03.svg" ).read() )
@@ -141,8 +141,8 @@ def test_g2s_makeRectangles_medium():
     for t in tabletop.tiles() :
         t.projection().round(2)
     
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.06-grid-makeRectangles-medium.svg" ).read() )
@@ -170,7 +170,7 @@ def test_g2s_makeRectangles_medium_limit():
     tabletop.fromShapes(shapes)
     tabletop.connectAllClose( 0.021 )
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     
     assert len(shapes) == 11
     referes= [
@@ -215,8 +215,8 @@ def test_g2s_makeRectangles_medium_limit():
     for t in tabletop.tiles() :
         t.projection().round(2)
     
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.06-grid-makeRectangles-medium-02.svg" ).read() )
@@ -239,7 +239,7 @@ def test_makeConvexes_small():
     
     tabletop= tild.Mosaic().fromGridConvexes(grid, 1.0, pixelValues=[tild.Grid.STATE_FREE])
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     
     print('\n'+ str(tabletop) +'.')
     assert '\n'+str(tabletop) == """
@@ -251,7 +251,7 @@ Mosaic:
 
     tabletop= tild.Mosaic().fromGridConvexes(grid, 1.0)
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
 
     print('\n'+ str(tabletop) +'.')
     assert '\n'+str(tabletop) == """
@@ -304,7 +304,7 @@ def test_makeConvexes_medium():
     print(grid)
     
     tabletop= tild.Mosaic().fromGridConvexes(grid, 8.0, 0.01, pixelValues=[tild.Grid.STATE_FREE])
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
 
     print('\n'+ str(tabletop) +'.')
     assert '\n'+str(tabletop) == """
@@ -327,7 +327,7 @@ Mosaic:
 
     
     tabletop= tild.Mosaic().fromGridConvexes(grid, 8.0)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
 
     print('\n'+ str(tabletop) +'.')
     assert '\n'+str(tabletop) == """
@@ -359,8 +359,8 @@ Mosaic:
 - Tile 0-25 ⌊(30.5, 23.5), (35.5, 30.5)⌉ adjs[11, 14] units(0)
 - Tile 0-26 ⌊(1.5, 26.5), (2.5, 28.5)⌉ adjs[15] units(0)"""
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
           == open("tests/refs/03.06-grid-makeConvexe-medium.svg" ).read() )

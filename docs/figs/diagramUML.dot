@@ -8,11 +8,11 @@ digraph TiledLand {
     Unit [label="{Unit|- Convex _outline\l- Point _position\l- float _orientation\l|+ setPose()\l+ outline()\l+ projection()\l}"];
     Tile [label="{Tile|- List _adjacencies\l- List _units\l|+ appendCenter(unit)\l+ connect(iTo)\l}"];
     Mosaic [label="{Mosaic|- List _tiles\l- float _epsilon\l|+ initGrid()\l+ createTile()\l+ tileMoveUnit()\l}"];
-    Land [label="{Land|- Mosaic _map\l- List _interfaces\l|+ appendAgent()\l+ actAgentMove()\l}"];
+    Land [label="{Land|- Mosaic _mosaic\l- List _interfaces\l|+ mosaic()\l+ appendAgent()\l+ actAgentMove()\l}"];
     Interface [label="{Interface|- Agent _agent\l- List _unitSelectors\l|+ selector(iUnit)\l}"];
     Agent [label="{Agent|- body, tabletop\l- Function _statePs\l|+ runStateProcessus()\l+ decide()\l}"];
     Action [label="{Action|+ WAIT = 0\l+ MOVE = 1\l+ ROTATE = 2\l}"];
-    ArtistBasic [label="{ArtistBasic|- paletteTiles, paletteUnits\l|+ drawUnit()\l+ drawTile()\l+ drawMap()\l}"];
+    ArtistBasic [label="{ArtistBasic|- paletteTiles, paletteUnits\l|+ drawUnit()\l+ drawTile()\l+ drawMosaic()\l+ drawLand()\l}"];
 
     Shaped -> AbsShaped [arrowhead=empty];
     Unit -> AbsShaped [arrowhead=empty];
@@ -26,5 +26,6 @@ digraph TiledLand {
     Interface -> Unit [label="selects", style=dashed, arrowhead=vee];
     Agent -> Action [label="produces", style=dashed, arrowhead=vee];
     ArtistBasic -> Mosaic [label="draws", style=dashed, arrowhead=vee];
+    ArtistBasic -> Land [label="draws", style=dashed, arrowhead=vee];
     ArtistBasic -> Unit [label="draws", style=dashed, arrowhead=vee];
 }

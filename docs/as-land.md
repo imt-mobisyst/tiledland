@@ -1,11 +1,11 @@
 # Land and Agent Interfaces
 
-A `Land` associates a `Mosaic` with a list of `Interface` objects. An interface links an agent to selectors `(tileIndex, unitPosition)` for the units it controls. The units themselves are stored in map tiles.
+A `Land` associates a `Mosaic` with a list of `Interface` objects. An interface links an agent to selectors `(tileIndex, unitPosition)` for the units it controls. The units themselves are stored in the mosaic tiles. Use `land.mosaic()` to access the mosaic and `land.setMosaic()` to replace it.
 
 ## Adding an Agent
 
 ```python
-from tiledland import Action, Agent, Convex, Land, Mosaic, Unit, drawMap
+from tiledland import Action, Agent, Convex, Land, Mosaic, Unit, drawLand
 
 land = Land(Mosaic().initLine(3))
 robot = Unit(outline=convex.createArrowTip(0.6), name="Robot")
@@ -17,8 +17,10 @@ assert land.interface(agent_id).selector(1) == (1, 1)
 
 land.actAgentMove(agent_id, 1, Action.DIR_E)
 assert land.interface(agent_id).selector(1) == (2, 1)
-drawMap(land.map(), "agent.svg", 800, 300)
+drawLand(land, "agent.svg", 800, 300)
 ```
+
+`drawLand()` renders the land's mosaic and reserves a footer margin using `Land.margin()`. Use `drawMosaic(land.mosaic(), ...)` when only the mosaic is needed.
 
 `appendAgent()` accepts either one tile and one unit, or two lists. With lists, `zip()` ignores excess elements, so provide the same number of entries. The method assigns the agent identifier as each unit's `owner()` and appends a per-agent number to its name. It returns the new agent identifier.
 

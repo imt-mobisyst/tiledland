@@ -23,7 +23,7 @@ Use `setPosition()` and `setOrientation()` to change one component of the pose, 
 
 `name()` is a display label. `category()`, `owner()`, and `index()` are logical identifiers managed by the application.
 
-Tile membership is managed by the `Mosaic`, not by a `location()` method on the unit. `Mosaic.tileAppendUnit()` centers the unit on a tile and returns its **1-based position in that tile**. It does not update the unit's logical `index()`. These positions can change when units are removed, so query the map again instead of retaining an old position.
+Tile membership is managed by the `Mosaic`, not by a `location()` method on the unit. `Mosaic.tileAppendUnit()` centers the unit on a tile and returns its **1-based position in that tile**. It does not update the unit's logical `index()`. These positions can change when units are removed, so query the mosaic again instead of retaining an old position.
 
 ## Copying
 

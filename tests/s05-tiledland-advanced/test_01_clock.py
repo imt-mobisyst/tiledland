@@ -21,46 +21,46 @@ def test_fast_tabletop_clock():
         [0, 0, 0], 
         [-1, 0, 0]] 
     )
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
 
     bob= tild.Unit()
     tabletop.tileAppendUnit( 4, bob )
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
 
     assert round( bob.orientation(), 4) == 0.0
 
     tabletop.tileOrientUnit(4, 1, 1.2)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     assert round( bob.orientation(), 4) == 1.2
 
     tabletop.tileRotateUnit(4, 1, 0.8)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     assert round( bob.orientation(), 4) == 2.0
 
     tabletop.tileClockOrientUnit(4, 1, 7)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     assert round( bob.orientation(), 4) == -2.0944
 
     tabletop.tileRotateUnitLeft(4, 1)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     assert round( bob.orientation(), 4) == -1.5708
     
     tabletop.tileRotateUnitRight(4, 1)
     tabletop.tileRotateUnitRight(4, 1)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     assert round( bob.orientation(), 4) == -2.618
 
     tabletop.tileRotateUnitRight(4, 1)
     tabletop.tileRotateUnitRight(4, 1)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     assert round( bob.orientation(), 4) == 2.618
     
     tabletop.tileOrientUnit(4, 1, 387.2)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     assert round( bob.orientation(), 4) == -2.3575
 
     tabletop.tileOrientUnit(4, 1, -55.2)
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
     assert round( bob.orientation(), 4) == 1.3487
 
 
@@ -71,7 +71,7 @@ def test_tabletop_clockNeighboring():
     )
     tabletop.appendTile( Tile(tileShape.copy(), category= 1) )
 
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     assert tabletop.neighbours(1) == []
 
@@ -86,7 +86,7 @@ def test_tabletop_clockNeighboring():
     assert str(t) == "Tile 0-2 ⌊(0.5, 0.5), (2.5, 3.5)⌉ adjs[] units(0)"
 
     tabletop.connect( 1, t.index() )
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     assert str(tabletop) == """Mosaic:
 - Tile 0-1 ⌊(-1.0, -1.5), (1.0, 1.5)⌉ adjs[2] units(0)
@@ -101,7 +101,7 @@ def test_tabletop_clockNeighboring():
 
     tabletop.connect( 1, t.index() )
 
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     print( tabletop.neighbours(1) )
     assert tabletop.neighbours(1) == [(2, (1.5, 2.0), 1), (3, (-1.5, 2.0), 11)]
@@ -111,7 +111,7 @@ def test_tabletop_clockNeighboring():
     t= tabletop.appendTile( Tile( tileShape.copy().translate(Point(-1.5, -2)), category= 2) )
     tabletop.connect( 1, t.index() )
 
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     print( tabletop.neighbours(1) )
     assert tabletop.neighbours(1) == [(2, (1.5, 2.0), 1), (3, (-1.5, 2.0), 11), (4, (1.5, -2.0), 5), (5, (-1.5, -2.0), 7)]
@@ -128,7 +128,7 @@ def test_fast_tabletop_hexaclock():
         [-1, 0, 0, 0, 0, -1, -1, -1]]  #
     )
 
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     print( tabletop.adjacencies(22) )
     print( tabletop.clockDirections(22) )
@@ -170,7 +170,7 @@ def test_fast_tabletop_hexaclock():
 
     assert( tabletop.completeClock(27)  == [27,  27, 27, 27,  27, 27, 27,  27, 27, 26,  27, 20, 27] )
 
-def test_fast_tabletop_hexamove():
+def test_tabletop_hexamove():
     tabletop= tild.Mosaic().initHexa(
         [[0, 0, 0, -1, 0, 0, 0, 0],     #   -1   : means no cell at this selector
         [0, -1, 0, 0, 0, -1, 0, 0],     #  0 - n : give the group identifier of the cell to create.
@@ -182,10 +182,10 @@ def test_fast_tabletop_hexamove():
     for t in tabletop.tiles() :
         assert len( t.units() ) == 0 
     
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
     
     tabletop.tileAppendUnit( 10, tild.Unit() )
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     assert len( tabletop.tile(10).units() ) == 1
     for t in tabletop.tiles() :
@@ -193,7 +193,7 @@ def test_fast_tabletop_hexamove():
             assert len( t.units() ) == 0 
 
     assert tabletop.tileClockMoveUnit(10, 1, 0) == (10, 1)
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     assert len( tabletop.tile(10).units() ) == 1
     for t in tabletop.tiles() :
@@ -201,16 +201,16 @@ def test_fast_tabletop_hexamove():
             assert len( t.units() ) == 0 
 
     assert tabletop.tileClockMoveUnit(10, 1, 3) == (11, 1)
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     assert tabletop.tileClockMoveUnit(11, 1, 7) == (17, 1)
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     assert tabletop.tileClockMoveUnit(17, 1, 2) == (17, 1)
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
 
     assert tabletop.tileClockMoveUnit(17, 1, 5) == (24, 1)
-    tild.drawMap(tabletop, "shot-test.png")
+    tild.drawMosaic(tabletop, "shot-test.png")
     
     assert len( tabletop.tile(24).units() ) == 1
     for t in tabletop.tiles() :

@@ -38,7 +38,7 @@ def test_tabletop_fromConvex():
     tabletop.createTile( shapes[0] )
     assert tabletop.numberOfTiles() == 1
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -50,7 +50,7 @@ def test_tabletop_fromConvex():
         tabletop.createTile( s )
     assert tabletop.numberOfTiles() == 5
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -60,7 +60,7 @@ def test_tabletop_fromConvex():
 
     tabletop.connectAllClose(0.5)
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -103,7 +103,7 @@ def test_tabletop_mergeOne():
     pablo.setScale( 100 )
     pablo.setCamera( 3.0, 2.0 )
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -116,7 +116,7 @@ def test_tabletop_mergeOne():
 
     assert ok
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -139,7 +139,7 @@ def test_tabletop_mergeNoOne():
     pablo.setScale( 100 )
     pablo.setCamera( 3.0, 2.0 )
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -154,7 +154,7 @@ def test_tabletop_mergeNoOne():
 
     assert not ok
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -203,7 +203,7 @@ def test_tabletop_mergeFew():
     pablo.setScale( 100 )
     pablo.setCamera( 3.0, 2.0 )
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open(shotImg)
@@ -218,7 +218,7 @@ def test_tabletop_mergeFew():
     assert len( tabletop.tiles() ) == 9
     assert tabletop.numberOfTiles() == 9
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -229,7 +229,7 @@ def test_tabletop_mergeFew():
     ## Merge 8-9 :
     assert tabletop.mergeTilesIfPossible(8, 9, 0.09, 10.0)
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -239,9 +239,9 @@ def test_tabletop_mergeFew():
 
     ## Merge all :
     tabletop.mergeAllPossible(0.09, 10.0)
-    tild.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -281,7 +281,7 @@ def test_tabletop_mergeConplex():
     pablo.setScale( 100 )
     pablo.setCamera( 3.0, 2.0 )
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -292,10 +292,10 @@ def test_tabletop_mergeConplex():
     ## Merge all :
     nbMerges= tabletop.mergeAllPossible()
 
-    tild.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
     assert nbMerges == 12
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -335,7 +335,7 @@ def test_tabletop_mergeButNo():
     pablo.setScale( 100 )
     pablo.setCamera( 3.0, 2.0 )
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
     
     shotFile= open( shotImg ) 
@@ -346,7 +346,7 @@ def test_tabletop_mergeButNo():
     ## Merge all :
     tabletop.mergeAllPossible()
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 

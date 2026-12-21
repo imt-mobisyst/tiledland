@@ -15,14 +15,14 @@ convexes= grid.makeConvexes(0, radius)
 
 ## Instanciate the tabletop with this layer
 tabletop= tild.Mosaic(convexes)
-tild.drawMap( tabletop, "shot-demo.png" )
+tild.drawMosaic( tabletop, "shot-demo.png" )
 
 ## Add obstables (1), but with a finest definition:
 radius= 0.5/grid.resolution()
 convexes= grid.makeConvexes(1, radius)
 tabletop.createSeveralTiles( convexes, 1 )
-tild.drawMap( tabletop, "shot-demo.png" )
+tild.drawMosaic( tabletop, "shot-demo.png" )
 
 ## Finnally connect close cells together :
 tabletop.connectAllClose( grid.resolution()*1.001 )
-tild.drawMap( tabletop, "shot-demo.png" )
+tild.drawMosaic( tabletop, "shot-demo.png" )

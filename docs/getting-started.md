@@ -18,7 +18,7 @@ python3 -m pip install -e .
 
 Output files are written in the directory from which the program is launched.
 
-## Creating and Drawing a World
+## Creating and Drawing a Mosaic
 
 Save this program as `first_scene.py`, then execute it with `python3 first_scene.py`:
 
@@ -36,7 +36,7 @@ robot = tild.Unit(
 )
 position = world.tileAppendUnit(1, robot)
 
-tild.drawMap(world, "first-scene.svg", 800, 500)
+tild.drawMosaic(world, "first-scene.svg", 800, 500)
 assert world.numberOfTiles() == 5
 assert position == 1
 assert world.unit(1, position) is robot
@@ -61,9 +61,9 @@ position = world.tileMoveUnit(1, position, 2)
 
 assert position == 1
 assert world.unit(2, position) is robot
-tild.drawMap(world, "movement.svg", 800, 300)
+tild.drawMosaic(world, "movement.svg", 800, 300)
 ```
 
 `tileMoveUnit()` removes the selected unit, appends it to the destination tile, centers it, and returns its new position. It does **not** check that an edge exists, so the application must call `isEdge()` when graph-constrained movement is required. Positions can change after another unit is removed from the same tile.
 
-Continue with [map concepts](core-tabletop.md) and [rendering](ihm-rendering.md).
+Continue with [mosaic concepts](core-tabletop.md) and [rendering](ihm-rendering.md).

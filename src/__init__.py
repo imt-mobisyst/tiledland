@@ -13,4 +13,4 @@ from .land import Land
 
 # rendering:
 from . import geometry, artist, land
-from .artist import color, Brush, Artist, ArtistBasic, drawUnit, drawMap
+from .artist import color, Brush, Artist, ArtistBasic, drawUnit, drawMosaic, drawLand

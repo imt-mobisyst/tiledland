@@ -8,11 +8,16 @@ Type of changes: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed** 
 
 ### Added
 - SalesRun `Prospect` unit and dedicated documentation.
+- `Land.mosaic()` and `Land.setMosaic()` accessors for the mosaic wrapped by a land.
+- `ArtistBasic.drawMosaic()` / `drawLand()` and top-level `drawMosaic()` / `drawLand()` rendering helpers.
+- Margin-aware framing through `Mosaic.margin()`, `Land.margin()`, and `Artist.fitBox(box, margin)`.
 
 ### Changed
 - Renamed the core `Map` class and `map.py` module to `Mosaic` and `mosaic.py`.
+- Replaced `Land.map()` / `Land.setMap()` with `Land.mosaic()` / `Land.setMosaic()`.
+- Renamed `ArtistBasic.drawMap()` and top-level `drawMap()` to `drawMosaic()`.
 - Renamed SalesRun `Carrier` and SalesRun-specific `Land` concepts to `Seller` and `Town`.
-- Updated documentation examples and API references for `Unit`, `Mosaic`, `Land`, and `ArtistBasic`.
+- Updated documentation examples and API references for `Unit`, `Mosaic`, `Land`, `ArtistBasic`, and the current `src/` layout.
 
 ## [0.2.1] - 2026-11-11
 

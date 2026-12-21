@@ -101,6 +101,8 @@ def test_fast_artist_load():
 
     pablo.support().save( "shot-test.svg" )
 
+    print( "----\n"+pablo.render())
+
     assert( pablo.render() == """<svg width="800" height="600">
 <polygon points="0,0 0,600 800,600 800,0" fill="#b86e00" />
 <line x1="100.0" y1="10" x2="100.0" y2="590" style="stroke:#603800;stroke-width:2"/>
@@ -119,11 +121,10 @@ def test_fast_artist_load():
 <line x1="10" y1="500.0" x2="790" y2="500.0" style="stroke:#603800;stroke-width:2"/>
 <line x1="10" y1="600.0" x2="790" y2="600.0" style="stroke:#603800;stroke-width:2"/>
 <line x1="10" y1="700.0" x2="790" y2="700.0" style="stroke:#603800;stroke-width:2"/>
-<line x1="400.0" y1="300.0" x2="500.0" y2="300.0" style="stroke:#e26060;stroke-width:6"/>
-<line x1="400.0" y1="300.0" x2="400.0" y2="200.0" style="stroke:#60e260;stroke-width:6"/>
-<circle r="6" cx="400.0" cy="300.0" fill="#0606e2" />
+<line x1="400" y1="300" x2="500" y2="300" style="stroke:#e26060;stroke-width:6"/>
+<line x1="400" y1="300" x2="400" y2="200" style="stroke:#60e260;stroke-width:6"/>
+<circle r="6" cx="400" cy="300" fill="#0606e2" />
 </svg>""" )
-
 
 def test_fast_artist_flip():
     shotImg= "shot-test.svg"

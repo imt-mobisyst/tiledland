@@ -7,12 +7,12 @@ This page describes important limits in the current source. It is not a list of 
 | Area | Current limit | Practice to adopt |
 | --- | --- | --- |
 | `Agent.decide()` | Executes the state but returns `None` | Explicitly use `runStateProcessus()` |
-| `Agent.copy()` | Is unreliable when a map is attached and assigns the copied map incorrectly | Explicitly build a new agent |
+| `Agent.copy()` | Is unreliable when a mosaic is attached and assigns the copied mosaic incorrectly | Explicitly build a new agent |
 | `Agent.perceive()` / `HackaAgent` | Perception is a no-op and `HackaAgent` is empty | Define perception and transport in the application |
 | `Land.selector()` | Refers to an undefined variable | Use `Land.interface(id).selector(unitId)` |
-| Agent selectors | Direct map edits do not update `Land` interfaces | Update selectors explicitly or use `Land` actions |
+| Agent selectors | Direct mosaic edits do not update `Land` interfaces | Update selectors explicitly or use `Land` actions |
 
-## Units, Tiles, and Maps
+## Units, Tiles, and Mosaics
 
 - `Unit.copy()` shares outline and position references. Copy those objects explicitly for independent units.
 - `Tile.copy()` does not return the copy and has incomplete unit bookkeeping; do not use it as a deep copy.
@@ -27,14 +27,14 @@ This page describes important limits in the current source. It is not a list of 
 
 ## Rendering and Interfaces
 
-- Shaped objects no longer have `render()` or `renderOn()` methods; use `ArtistBasic.drawUnit()`, `drawTile()`, or `drawMap()`.
+- Shaped objects no longer have `render()` or `renderOn()` methods; use `ArtistBasic.drawUnit()`, `drawTile()`, or `drawMosaic()`.
 - `Artist.toWorld()` currently returns `(0, 0)` and cannot convert mouse coordinates. Implement the inverse camera transform in the application when needed.
 - Default palette lists and their brushes are mutable shared objects. Supply independent palettes when isolation matters.
 - The model provides no locking or thread-safety guarantee.
 
 ## Scale and Robustness
 
-`connectAllClose()` compares pairs of tiles, representing quadratic growth in the number of tiles even before polygon-distance costs. Measure performance on target maps.
+`connectAllClose()` compares pairs of tiles, representing quadratic growth in the number of tiles even before polygon-distance costs. Measure performance on target mosaics.
 
 Several validations rely on `assert`. Python's `-O` option disables them and can remove calls placed inside assertions, such as tile creation in `fromGridRectangles()`. Do not use optimized mode for this version.
 

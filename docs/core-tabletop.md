@@ -1,6 +1,8 @@
-# Tiles and Maps
+# Tiles and Mosaics
 
-`Tile` inherits from `Shaped` and adds directed adjacencies and a collection of hosted units. `Mosaic` gathers tiles and provides operations on their graph and content. `Mosaic` succeeds the former `Map` and `Tabletop` names.
+`Tile` inherits from `Shaped` and adds directed adjacencies and a collection of hosted units. `Mosaic` gathers tiles and provides operations on their graph and content. It is the current representation of the environment: `Mosaic` succeeds the former `Map` and `Tabletop` names.
+
+A mosaic can be rendered directly with `drawMosaic()`. It is also the spatial model wrapped by a `Land`, which can be rendered with `drawLand()` or accessed through `Land.mosaic()`.
 
 ## Building a Mosaic
 

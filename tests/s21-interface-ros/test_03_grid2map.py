@@ -19,20 +19,20 @@ def test_long_gridmap_loadSmallTabletop():
     assert gridmap.resolution() == 0.1
 
     convexes= grid.makeConvexes(0, 8)
-    tild.drawMap( tild.Mosaic().fromShapes(convexes) )
+    tild.drawMosaic( tild.Mosaic().fromShapes(convexes) )
     assert len(convexes) == 17
     
     tabletop= tild.Mosaic().fromGridConvexes( grid, 2.0, pixelValues=[Grid.STATE_FREE] )
 
-    tild.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
 
     shotImg= "shot-test.svg"
     pablo= tild.artist.openSVG(shotImg, 800, 600)
     pablo.fit(tabletop)
 
-    tild.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -42,9 +42,9 @@ def test_long_gridmap_loadSmallTabletop():
 
     tabletop= tild.Mosaic().fromGridConvexes( grid, 2.0 )
 
-    tild.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
     
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -63,10 +63,10 @@ def test_long_gridmap_loadLargeTabletop():
 
     tabletop= tild.Mosaic().fromGridConvexes( grid, 2.0, pixelValues=[Grid.STATE_FREE] )
 
-    tild.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
 
     pablo.fit(tabletop)
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -76,10 +76,10 @@ def test_long_gridmap_loadLargeTabletop():
 
     tabletop= tild.Mosaic().fromGridConvexes( grid, 2.0 )
     
-    tild.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
     
     pablo.fit(tabletop)
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -151,7 +151,7 @@ def test_gridmap_rosGridMap_webots():
 
     tabletop= tild.Mosaic().fromGridConvexes( gridmap, 2.0, pixelValues=[Grid.STATE_FREE, Grid.STATE_OCCUPIED] )
     pablo.fit(tabletop)
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 

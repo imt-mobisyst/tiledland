@@ -25,7 +25,7 @@ def test_fast_simulation_tabletop_init():
     )
 
     # Create an artist to render this tabletop:
-    tild.drawMap(m, "shot-test.png", 400, 300)
+    tild.drawMosaic(m, "shot-test.png", 400, 300)
 
     shotFile= open("shot-test.png", mode='rb').read()
     refsFile= open("tests/refs/05.01-land-00.png", mode='rb').read()
@@ -35,7 +35,7 @@ def test_fast_simulation_tabletop_init():
     bod= tild.Unit( convex.createArrowTip(1.0), name= "1" )
     m.tileAppendUnit(10, bod)
 
-    tild.drawMap(m, "shot-test.png", 400, 300)
+    tild.drawMosaic(m, "shot-test.png", 400, 300)
 
     shotFile= open( "shot-test.png", mode='rb' ).read()
     refsFile= open( "tests/refs/05.01-land-01.png", mode='rb' ).read()

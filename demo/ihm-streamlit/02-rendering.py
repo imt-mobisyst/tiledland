@@ -35,7 +35,7 @@ bod.setId(3).setMatter(13)
 # Create an artist to render this tabletop:
 pablo= tild.artist.openSVG( filePath= "shot-web-rendering.svg" )
 pablo.fitBox( tabletop.box() )
-pablo.drawMap(tabletop)
+pablo.drawMosaic(tabletop)
 
 # Rendering in a streamlit widget
 widget= st.empty()

@@ -5,9 +5,9 @@ nav:
   - Getting Started: getting-started.md
   - Spatial Model:
       - Units: core-unit.md
-      - Tiles and Maps: core-tabletop.md
+      - Tiles and Mosaics: core-tabletop.md
       - Geometry: core-geometry.md
-      - Maps: core-maps.md
+      - Mosaic Construction: core-maps.md
   - Simulation:
       - Land and Agent Interfaces: as-land.md
       - Agents and Decisions: as-agent.md

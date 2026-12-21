@@ -57,7 +57,7 @@ def test_fast_tabletop_tile_rendering():
 
     assert tabletop.epsilon() == 0.01
         
-    pablo.drawMapTiles(tabletop)
+    pablo.drawMosaicTiles(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -67,7 +67,7 @@ def test_fast_tabletop_tile_rendering():
 
     assert tabletop.epsilon() == 0.01
 
-    pablo.drawMapTiles(tabletop)
+    pablo.drawMosaicTiles(tabletop)
     pablo.flip()
 
 
@@ -77,7 +77,7 @@ def test_fast_tabletop_tile_rendering():
     pablo.setCamera( 1.1, 0.0 )
     pablo.setScale( 200 )
 
-    pablo.drawMapTiles(tabletop)
+    pablo.drawMosaicTiles(tabletop)
     pablo.flip()
 
 
@@ -96,7 +96,7 @@ def test_fast_tabletop_net_rendering():
         [-1, -1, 0, 0, 0, -1, -1, -1]]
     )
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -107,7 +107,7 @@ def test_fast_tabletop_net_rendering():
     assert box.asZip() == [(-0.5, -0.5), (8.2, 4.9)] 
 
     pablo.fit( tabletop )
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -118,7 +118,7 @@ def test_fast_tabletop_net_rendering():
         lambda tileFrom : tileFrom.category() == cat,
         lambda tileFrom, tileTo : tileTo.category() == 0 and tileFrom.centerDistance( tileTo ) < 1.2
     )
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -139,7 +139,7 @@ def test_gridmap_piece():
     )
 
     pablo.fitBox( tabletop.box() )
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -178,7 +178,7 @@ def test_gridmap_piece():
     ]
     
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -189,7 +189,7 @@ def test_gridmap_piece():
     popUnit(3, 13, 23)
     popUnit(1, 15, 20)
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -197,14 +197,14 @@ def test_gridmap_piece():
 
     popUnit(1, 11, 17)
     
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
         == open("tests/refs/03.05-entity-04.svg" ).read() )
 
     tabletop.clearUnits()
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -224,7 +224,7 @@ def test_hexatabletop_piece():
     )
 
     pablo.fitBox( tabletop.box() )
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -240,7 +240,7 @@ def test_hexatabletop_piece():
     
     popUnit(1, 12, 13)
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -251,7 +251,7 @@ def test_hexatabletop_piece():
     popUnit(3, 23, 13)
     popUnit(1, 20, 15)
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -259,14 +259,14 @@ def test_hexatabletop_piece():
 
     popUnit(1, 17, 1)
 
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
         == open("tests/refs/03.05-entity-14.svg" ).read() )
 
     tabletop.clearUnits()
-    pablo.drawMap(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     assert( open(shotImg).read()
@@ -283,8 +283,8 @@ def test_gridtabletop_appendMobiles():
         [-1, -1, 0, 0, 0, -1, -1, -1]
     ])
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.05-render-grid-01.svg" ).read() )
@@ -293,8 +293,8 @@ def test_gridtabletop_appendMobiles():
     mobile= tild.Unit( tild.convex.createArrowTip(1.0), owner= 10, name="Mobile")
     tabletop.tileAppendUnit( 2, mobile.copy() )
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.05-render-grid-02.svg" ).read() )
@@ -307,8 +307,8 @@ def test_gridtabletop_appendMobiles():
     tabletop.tileAppendUnit( 24, mobile.copy().setOwner(13) )
     tabletop.tileAppendUnit( 30, mobile.copy().setOwner(13) )
 
-    tild.drawMap( tabletop, "shot-test.png", 800, 600 )
-    tild.drawMap( tabletop, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.png", 800, 600 )
+    tild.drawMosaic( tabletop, "shot-test.svg", 800, 600 )
 
     assert( open("shot-test.svg").read()
         == open("tests/refs/03.05-render-grid-03.svg" ).read() )

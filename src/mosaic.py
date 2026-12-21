@@ -156,6 +156,9 @@ class Mosaic:
             c+= len( t.units() )
         return c
 
+    def margin(self):
+        return (10, 10, 10, 10)
+
     # Graph:
     def adjacencies(self, iTile) :
         return self.tile(iTile).adjacencies()

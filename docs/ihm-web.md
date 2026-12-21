@@ -4,7 +4,7 @@ The repository contains experiments with Streamlit and Remi in `demo/ihm-streaml
 
 ## First Integration
 
-The simplest path consists of producing an SVG with `drawMap()`, then displaying it in the chosen interface. Buttons or other commands update the model before requesting a new render.
+The simplest path consists of producing an SVG with `drawMosaic()`, then displaying it in the chosen interface. Buttons or other commands update the model before requesting a new render.
 
 An application must distinguish the world state, commands, and display. If multiple users connect, explicitly decide if they share a simulation or each have their own `Land`.
 

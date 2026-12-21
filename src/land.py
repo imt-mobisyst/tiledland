@@ -32,22 +32,23 @@ class Interface():
         return self
 
 class Land():
-    def __init__( self, aMap= None ):
-        if aMap is None :
-            aMap= Mosaic()
-        self._map= aMap
+    def __init__( self, mosaic= None ):
+        if mosaic is None :
+            mosaic= Mosaic()
+        self._mosaic= mosaic
         self._interfaces= [ Interface(self) ]
+        self._footer= 8
 
     # Construction: 
-    def setMap(self, aMap):
-        self._map= aMap
+    def setMosaic(self, mosaic):
+        self._mosaic= mosaic
 
     # Accessor:
-    def map(self):
-        return self._map
+    def mosaic(self):
+        return self._mosaic
 
     def size(self):
-        return self._map.size()
+        return self._mosaic.size()
 
     def interfaces(self):
         return self._interfaces
@@ -68,19 +69,26 @@ class Land():
         units= []
         for itf in self.interfaces() : 
             for iTile, iUnit in itf.selectors() : 
-                units.append( self.map().unit(iTile, iUnit) )
+                units.append( self.mosaic().unit(iTile, iUnit) )
         return units
 
     def agentUnit(self, iAgent, iUnit):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        return self.map().unit(iTile, index)
+        return self.mosaic().unit(iTile, index)
+
+    # Accessor Panels:
+    def footerSize(self):
+        return self._footer
+
+    def margin(self):
+        return (10, 10, 10*self._footer, 10)
 
     # Mosaic sortcut:
     def box(self):
-        return self._map.box()
+        return self._mosaic.box()
 
     def tile(self, iTile):
-        return self._map.tile(iTile)
+        return self._mosaic.tile(iTile)
 
     # Construction:
     def appendAgent(self, agent, tileIds= [], units= []):
@@ -94,7 +102,7 @@ class Land():
         for iTile, body in zip( tileIds, units ) :
             body.setOwner(iAgent)
             body.setName( body.name() + f"-{i}" )
-            index= self._map.tileAppendUnit( iTile, body )
+            index= self._mosaic.tileAppendUnit( iTile, body )
             selectors.append( (iTile, index) )
             i+= 1
         self._interfaces.append( Interface(agent, selectors) )
@@ -105,30 +113,30 @@ class Land():
         iUnit= len(itf._unitSelectors)+1
         unit.setOwner(iAgent)
         unit.setName( unit.name() + f"-{iUnit}" )
-        index= self._map.tileAppendUnit( iTile, unit )
+        index= self._mosaic.tileAppendUnit( iTile, unit )
         itf._unitSelectors.append( (iTile, index) )
         return (iTile, index)
     
     # Agent action execution :
     def actAgentMove(self, iAgent, iUnit, clockDir):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        self._map.tileClockOrientUnit( iTile, index, clockDir )
-        newTile, newIndex= self._map.tileClockMoveUnit( iTile, index, clockDir )
+        self._mosaic.tileClockOrientUnit( iTile, index, clockDir )
+        newTile, newIndex= self._mosaic.tileClockMoveUnit( iTile, index, clockDir )
         self.interface(iAgent).setSelector(iUnit, newTile, newIndex)
         return (newTile, newIndex)
 
     def actAgentOrient(self, iAgent, iUnit, clockDir):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        out= self._map.tileClockOrientUnit( iTile, index, clockDir )
+        out= self._mosaic.tileClockOrientUnit( iTile, index, clockDir )
         return out
     
     def actAgentRotateLeft(self, iAgent, iUnit, nbClockAngles= 1):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        out= self._map.tileRotateUnitLeft( iTile, index, CLOCK_ANGLE*nbClockAngles )
+        out= self._mosaic.tileRotateUnitLeft( iTile, index, CLOCK_ANGLE*nbClockAngles )
         return out
     
     def actAgentRotateRight(self, iAgent, iUnit, nbClockAngles= 1):
         iTile, index= self.interface(iAgent).selector(iUnit)
-        out= self._map.tileRotateUnitLeft( iTile, index, -CLOCK_ANGLE*nbClockAngles )
+        out= self._mosaic.tileRotateUnitLeft( iTile, index, -CLOCK_ANGLE*nbClockAngles )
         return out
     

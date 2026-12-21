@@ -4,7 +4,7 @@ import time
 
 # Create a new Land:
 land= tild.Land()
-land.map().initHexa(
+land.mosaic().initHexa(
     [[0, 0, 0, -1, 0, 0, 0, 0],     #   -1   : means no cell at this selector
     [0, -1, 0, 0, 0, -1, 0, 0],     #  0 - n : give the group identifier of the cell to create.
     [0, 0, 0, -1, 0, 0, 0, 0],      #  
@@ -24,7 +24,7 @@ land.appendAgent( tild.Agent(), 26, bankOfUnits[4] )
 # Create an artist to render this tabletop:
 artist= tild.artist.openPNG( "shot-demo.png", 800, 600 )
 artist.fit(land)
-artist.drawMap( land.map() )
+artist.drawMosaic( land.mosaic() )
 artist.flip() # Uptate the support and return to a blanc page.
 
 print( f"You can open now the './{artist.support().filePath()}' file." )

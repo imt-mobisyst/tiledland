@@ -1,7 +1,7 @@
 # TiledLand: Polygon-based simulation engine.
 
 The main idea is to model a plane world as a collection of convex-polygon objects.
-The world is mainly composed of an environment and items and agents distributed inside it with convex-based interconnected tiles for the environment.
+The environment is expressed as a `Mosaic`: a collection of interconnected convex tiles that hosts units and agents.
 
 It is more a sandbox project to test approaches than an optimized, ready-to-use, and well-documented toolbox.
 
@@ -26,7 +26,7 @@ pytest -k "not long" # skip tests marked as long by their names
 
 The `demo` directory includes simple examples for _TiledLand_. Most demonstrations generate a `shot-demo.png` file. Some still target earlier APIs; use the [getting started guide](https://imt-mobisyst.github.io/tiledland/getting-started/) for a validated example.
 
-The current core uses `Unit`, `Mosaic`, `Land`, and `ArtistBasic`. Model objects are rendered with `drawUnit()` or `drawMap()` rather than their own `renderOn()` methods.
+The current core uses `Unit`, `Mosaic`, `Land`, and `ArtistBasic`. Model objects are rendered with `drawUnit()`, `drawMosaic()`, or `drawLand()` rather than their own `renderOn()` methods.
 
 ## Documentation
 

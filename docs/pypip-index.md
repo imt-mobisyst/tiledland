@@ -2,7 +2,7 @@
 
 TiledLand is an experimental Python library that represents flat environments using interconnected convex polygonal tiles. Units can be placed and moved within these tiles.
 
-The project offers geometric primitives, rectangular and hexagonal constructions, map conversions, SVG and PNG rendering, and a basis for experimenting with multi-agent systems.
+The project offers geometric primitives, rectangular and hexagonal constructions, grid-to-mosaic conversion, SVG and PNG rendering, and a basis for experimenting with multi-agent systems.
 
 Python 3.10 or later is required. Declared dependencies are hacka, pyyaml, and pycairo. The agents layer remains under development.
 

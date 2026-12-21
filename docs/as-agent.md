@@ -22,7 +22,7 @@ The default agent starts in `stateInitialize`, which produces a wait action and 
 
 ## Application Responsibility
 
-An action is an intention; it does not modify the world. The application must read its identifier, determine a destination, verify the rules, and then modify the map. An explicit movement loop can be:
+An action is an intention; it does not modify the world. The application must read its identifier, determine a destination, verify the rules, and then modify the mosaic. An explicit movement loop can be:
 
 ```python
 from tiledland import Action, Agent, Mosaic, Unit
@@ -45,6 +45,6 @@ This example uses a tile identifier as an action attribute; the previous example
 
 ## Current State
 
-`perceive()` does not update perception. `decide()` executes the current state but discards the resulting action and returns `None`; therefore, these examples use `runStateProcessus()` directly. `perceivedBody()` and `perceivedTabletop()` expose the constructor references. `Agent.copy()` is not reliable when a map is attached, and `HackaAgent` is an empty placeholder. See [known limits](limitations.md).
+`perceive()` does not update perception. `decide()` executes the current state but discards the resulting action and returns `None`; therefore, these examples use `runStateProcessus()` directly. `perceivedBody()` and `perceivedTabletop()` expose the constructor references; the latter keeps its historical name for the `Mosaic` reference. `Agent.copy()` is not reliable when a mosaic is attached, and `HackaAgent` is an empty placeholder. See [known limits](limitations.md).
 
-For an operational agent associated with map units, use the [Land interfaces](as-land.md) and keep rule execution in the application.
+For an operational agent associated with mosaic units, use the [Land interfaces](as-land.md) and keep rule execution in the application.

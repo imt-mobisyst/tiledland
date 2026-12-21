@@ -35,7 +35,7 @@ class Town(tild.Land):
     
     # Initializing:
     def initMap( self, aMap, defaultEncumberValue= 0.0):
-        super(Town, self).setMap( aMap )
+        super(Town, self).mosaic( aMap )
         self.resetEncumbers( defaultEncumberValue )
         return self
 

@@ -10,7 +10,7 @@ import src.tiledland as tild
 
 def test_land_step():
     land= tild.Land()
-    land.map().initHexa(
+    land.mosaic().initHexa(
         [[0, 0, 0, -1, 0, 0, 0, 0],     #   -1   : means no cell at this selector
         [0, -1, 0, 0, 0, -1, 0, 0],     #  0 - n : give the group identifier of the cell to create.
         [0, 0, 0, -1, 0, 0, 0, 0],      #  
@@ -19,5 +19,5 @@ def test_land_step():
     )
     iAgent= land.appendAgent( tild.Agent(), 3, tild.Unit().setShapeArrowTip(0.6) )
 
-    tild.drawMap( land.map(), "shot-test.png" )
+    tild.drawMosaic( land.mosaic(), "shot-test.png" )
     #assert False

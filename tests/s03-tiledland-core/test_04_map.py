@@ -9,13 +9,13 @@ from src.tiledland import Unit, Tile, Mosaic
 # ------------------------------------------------------------------------ #
 #         T E S T   T I L E D L A N D - C O M P O N E N T
 # ------------------------------------------------------------------------ #
-def test_fast_map_init():
+def test_fast_mosaic_init():
     m= Mosaic()
     assert type(m) == Mosaic
     assert m.size() == 0
     assert m.box() == Box()
 
-def test_fast_map_initLine():
+def test_fast_mosaic_initLine():
     m= Mosaic().initLine(3, connect=False)
     assert m.tile(1).index() == 1
     assert m.tile(2).index() == 2
@@ -34,7 +34,7 @@ def test_fast_map_initLine():
     env= [ (round(x, 2), round(y, 2)) for x, y in m.tile(3).projection().asZipped() ]
     assert env == [(1.7, -0.5), (1.7, 0.5), (2.7, 0.5), (2.7, -0.5)]
     
-def test_fast_map_construction():
+def test_fast_mosaic_construction():
     m= Mosaic().initLine(3, connect=False)
     assert m.tile(1).adjacencies() == []
     assert m.tile(2).adjacencies() == []
@@ -57,7 +57,7 @@ def test_fast_map_construction():
     assert( idMap == id(m) )
     assert m.edges() == [ (1, 1), (1, 3), (2, 1), (2, 2), (3, 2) ]
 
-def test_fast_map_str():
+def test_fast_mosaic_str():
     m= Mosaic().initLine(3, connect=False)
     m.connectAll( [ [1, 3], [1, 1], [2, 2], [2, 1], [3, 2], [3, 2] ] )
     m.tile(2).append( Unit().setIdentity(1, 1) )
@@ -72,7 +72,7 @@ Mosaic:
 - Tile 0-3 ⌊(1.7, -0.5), (2.7, 0.5)⌉ adjs[2] units(0)
 """
 
-def test_fast_map_hacka():
+def test_fast_mosaic_hacka():
     m= Mosaic().initLine(4, connect=False)
     m.connectAll( [ [1, 2], [1, 3], [1, 4], [2, 1], [2, 3], [2, 4],
                        [3, 1], [3, 2], [4, 1], [4, 2]
@@ -92,14 +92,14 @@ Mosaic:
 - Tile 0-4 ⌊(8.5, 8.5), (9.5, 9.5)⌉ adjs[1, 2] units(0)
 """
 
-def test_fast_map_box():
+def test_fast_mosaic_box():
     m= Mosaic()
     assert m.box() == Box( [Point(0.0, 0.0)] )
 
     m= Mosaic().initLine(4, connect=False)
 
-    tild.drawMap( m, "shot-test.png", 800, 600 )
-    tild.drawMap( m, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.svg", 800, 600 )
 
     print( m.box() )
     assert str(m.box()) == "⌊(-0.5, -0.5), (3.8, 0.5)⌉"
@@ -113,14 +113,14 @@ def test_fast_map_box():
     assert m.tile(2).category() == 1
     assert m.tile(3).category() == 0
 
-    tild.drawMap( m, "shot-test.png", 800, 600 )
-    tild.drawMap( m, "shot-test.svg", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.svg", 800, 600 )
     print( m.box() )
     assert m.box().asZip() == [(-0.5, -0.5), (1.6, 1.6)]
     assert ( open("shot-test.svg", "r").read()
         == open("tests/refs/03.04-map-grid-01.svg", "r").read())
 
-def test_fast_map_connection():
+def test_fast_mosaic_connection():
     m= Mosaic().initLine( 3, connect=False )
     m.connect(1, 2)
     m.connect(2, 2)
@@ -128,7 +128,7 @@ def test_fast_map_connection():
     m.connect(3, 2)
     print( f">>>\n{m}\n---")
 
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     assert "\n"+ str(m) +"\n"  == """
 Mosaic:
 - Tile 0-1 ⌊(-0.5, -0.5), (0.5, 0.5)⌉ adjs[2] units(0)
@@ -147,7 +147,7 @@ Mosaic:
     assert not m.isEdge(1, 3)
     assert not m.isEdge(3, 1)
   
-def test_fast_map_withUnits():
+def test_fast_mosaic_withUnits():
     m= Mosaic().initGrid( [[0, 1],[-1, 0]] )
     
     assert m.numberOfUnits() == 0
@@ -176,7 +176,7 @@ def test_fast_map_withUnits():
     assert m.tile(2).numberOfUnits() == 2
     assert m.tile(3).numberOfUnits() == 0
 
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     print( f"---\n{m}.")
     assert str(m) == """Mosaic:
 - Tile 0-1 ⌊(-0.5, 0.6), (0.5, 1.6)⌉ adjs[2] units(1)
@@ -193,7 +193,7 @@ def test_fast_map_withUnits():
     assert m.tile(2).numberOfUnits() == 0
     assert m.tile(3).numberOfUnits() == 0
 
-def test_fast_map_popUnits():
+def test_fast_mosaic_popUnits():
     m= Mosaic().initGrid( [[0, 1],[-1, 0]] )
     
     assert m.numberOfUnits() == 0
@@ -242,7 +242,7 @@ def test_fast_map_popUnits():
     assert m.tile(3).numberOfUnits() == 0
 
     print( f"---\n{m}.")
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     assert str(m) == """Mosaic:
 - Tile 0-1 ⌊(-0.5, 0.6), (0.5, 1.6)⌉ adjs[2] units(2)
   - Unit 0-2 ⌊(-0.5, 0.6), (0.5, 1.6)⌉
@@ -259,9 +259,9 @@ def test_fast_map_popUnits():
     assert m.tile(2).numberOfUnits() == 0
     assert m.tile(3).numberOfUnits() == 0
 
-def test_fast_map_moveUnits():
+def test_fast_mosaic_moveUnits():
     m= Mosaic().initGrid( [[0, 0, 1],[-1, 0, 0], [2, 0, -1]] )
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     
     c= 1
     entShape= tild.convex.createArrowTip(0.4)
@@ -269,9 +269,9 @@ def test_fast_map_moveUnits():
         m.tile(i).appendCenter( Unit(entShape).setName(f"M.{c}") )
         c+= 1
 
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     print( f"---\n{m}.")
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     assert str(m) == """Mosaic:
 - Tile 0-1 ⌊(-0.5, 1.7), (0.5, 2.7)⌉ adjs[2] units(2)
   - M.1 0-0 ⌊(-0.17, 2.0), (0.2, 2.4)⌉
@@ -292,7 +292,7 @@ def test_fast_map_moveUnits():
     assert str(bob) == "M.3 0-0 ⌊(0.93, 2.0), (1.3, 2.4)⌉"
 
     print( f"---\n{m}.")
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     assert str(m) == """Mosaic:
 - Tile 0-1 ⌊(-0.5, 1.7), (0.5, 2.7)⌉ adjs[2] units(2)
   - M.1 0-0 ⌊(-0.17, 2.0), (0.2, 2.4)⌉
@@ -312,7 +312,7 @@ def test_fast_map_moveUnits():
     assert str(bob) == "M.4 0-0 ⌊(0.93, 2.0), (1.3, 2.4)⌉"
 
     print( f"---\n{m}.")
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     assert str(m) == """Mosaic:
 - Tile 0-1 ⌊(-0.5, 1.7), (0.5, 2.7)⌉ adjs[2] units(2)
   - M.1 0-0 ⌊(-0.17, 2.0), (0.2, 2.4)⌉
@@ -333,7 +333,7 @@ def test_fast_map_moveUnits():
     assert bob.name() == "M.5"
 
     print( f"---\n{m}.")
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     assert str(m) == """Mosaic:
 - Tile 0-1 ⌊(-0.5, 1.7), (0.5, 2.7)⌉ adjs[2] units(3)
   - M.1 0-0 ⌊(-0.17, 2.0), (0.2, 2.4)⌉
@@ -354,7 +354,7 @@ def test_fast_map_moveUnits():
     assert bob.name() == "M.2"
 
     print( f"---\n{m}.")
-    tild.drawMap( m, "shot-test.png", 800, 600 )
+    tild.drawMosaic( m, "shot-test.png", 800, 600 )
     assert str(m) == """Mosaic:
 - Tile 0-1 ⌊(-0.5, 1.7), (0.5, 2.7)⌉ adjs[2] units(2)
   - M.1 0-0 ⌊(-0.17, 2.0), (0.2, 2.4)⌉

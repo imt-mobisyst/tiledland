@@ -40,8 +40,8 @@ def test_long_gridmap_rectangletabletop():
     pablo= tild.artist.openSVG(shotImg, 800, 600)
     pablo.fit(tabletop)
 
-    tild.drawMap(tabletop)
-    pablo.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -59,8 +59,8 @@ def test_long_gridmap_smallTabletop():
     pablo= tild.artist.openSVG(shotImg, 800, 600)
     pablo.fit(tabletop)
 
-    tild.drawMap(tabletop)
-    pablo.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -70,8 +70,8 @@ def test_long_gridmap_smallTabletop():
 
     tabletop.mergeAllPossible( 0.2, 2.0 )
 
-    tild.drawMap(tabletop)
-    pablo.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -119,8 +119,8 @@ def test_long_gridmap_mediumTabletop_inside():
     pablo= tild.artist.openSVG(shotImg, 800, 600)
     pablo.fit(tabletop)
 
-    tild.drawMap(tabletop)
-    pablo.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg )
@@ -139,8 +139,8 @@ def test_long_gridmap_mediumTabletop():
     pablo= tild.artist.openSVG(shotImg, 800, 600)
     pablo.fit(tabletop)
 
-    tild.drawMap(tabletop)
-    pablo.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
@@ -160,8 +160,8 @@ def test_gridmap_largeTabletop():
     pablo= tild.artist.openSVG(shotImg, 800, 600)
     pablo.fit(tabletop)
 
-    tild.drawMap(tabletop)
-    pablo.drawMap(tabletop)
+    tild.drawMosaic(tabletop)
+    pablo.drawMosaic(tabletop)
     pablo.flip()
 
     shotFile= open( shotImg ) 
