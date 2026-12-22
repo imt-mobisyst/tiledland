@@ -14,5 +14,5 @@ Test - Seller
 """
 
 def test_slr_fast_initSeller():
-    seller= slr.Seller()
-    assert str(seller) == "Seller 0-0 ⌊(-0.26, -0.3), (0.3, 0.3)⌉ |0, 0|"
+    seller= slr.Seller(1.0)
+    assert str(seller) == "S 0-0 ⌊(-0.43, -0.5), (0.5, 0.5)⌉"

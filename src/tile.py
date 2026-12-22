@@ -28,6 +28,9 @@ class Tile(Shaped):
     def numberOfUnits(self):
         return self._size
 
+    def numberOfUnits(self):
+        return self._size
+
     def unit(self, i=1) :
         return self._units[i-1]
     

@@ -45,7 +45,7 @@ class Land():
 
     def clear(self):
         self._interfaces= [ Interface(self) ]
-        self._footer= [ "" for _ in  range(4) ]
+        self._footer= ["" for _ in  range(4)]
         return self
     
     # Accessor:
@@ -123,7 +123,7 @@ class Land():
         unit.setName( unit.name() + f"-{iUnit}" )
         index= self._mosaic.tileAppendUnit( iTile, unit )
         itf._unitSelectors.append( (iTile, index) )
-        return (iTile, index)
+        return index
     
     # Footer :
     def printFooter(self, txt):

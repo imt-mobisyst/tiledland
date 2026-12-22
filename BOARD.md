@@ -43,7 +43,7 @@ The core component of TiledLand refere to the `Tiles` composing a `Mosaic` and c
 - [ ] Mosaic: Generation from Voroi, gabriel.
 - [x] Grid and Hexa-grid based tabletop initilization.
 - [ ] tabletop with _epsilon_ and _seam_ distance
-
+- [ ] Multi-Compartment tiles - And use it to separate prospect from sellers in SLR.
 
 ## Multi-Agent System (MAS) framework
 

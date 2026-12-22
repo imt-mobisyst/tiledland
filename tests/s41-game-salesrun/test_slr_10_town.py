@@ -37,7 +37,7 @@ def test_slr_town():
     town= slr.Town( "SalesTown" )
     town.initialize( tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ) )
 
-    pablo= tild.artist.openPNG("shot-test.png", 800, 600)
+    pablo= tild.artist.openPNG("shot-test.png", 1600, 1200)
     pablo.fit(town)
     pablo.drawLand(town)
     pablo.flip()
@@ -47,55 +47,93 @@ def test_slr_town():
     assert( open( "shot-test.png", mode='rb' ).read()
         == open( "tests/refs/41.salesrun-town-00.png", mode='rb' ).read() )
 
-    assert False
+    town.popProspect(11)
 
-    """
-    bob= model.popSimpleActor( tild.Agent(), 1 )
-
-    assert bob == 1
-    
-    assert model.popActorBody(bob, 25).selector() == (25, 1)
-    assert model.popActorBody(bob, 7).selector()  == (7, 1)
-    assert model.popActorBody(bob, 44).selector() == (44, 1)
-
-    pablo.drawMosaic( model.mosaic() )
+    pablo.drawLand(town)
     pablo.flip()
 
-    shotFile= open( "shot-test.png", mode='rb' ).read()
-    refsFile= open( "tests/refs/41.salesrun-map-02.png", mode='rb' ).read()
-    assert( shotFile == refsFile )
-    """
+    assert( town.prospects() == [11] )
+    assert( [ str(u) for u in town.tile(11).units() ] == ['P 0-1 ⌊(2.85, 4.85), (3.15, 5.15)⌉'] )
 
-def test_slr_graph():
-    # Game MoveIt:
-    land= slr.Town( "Testland", tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ) )
-    model= land.mosaic()
+    town.popProspect(34)
+    town.popProspect(11)
+    town.popProspect(23)
 
-    tild.drawLand(land, "shot-test.png", 800, 600)
+    pablo.drawLand(town)
+    pablo.flip()
 
-    print( f">>> {model.neighbours(10)}" )
+    assert( town.prospects() == [11, 23, 34] )
+    assert( [ str(u) for u in town.tile(11).units() ] == ['P 0-1 ⌊(2.85, 4.85), (3.15, 5.15)⌉'] )
+    assert( [ str(u) for u in town.tile(23).units() ] == ['P 0-3 ⌊(0.85, 2.85), (1.15, 3.15)⌉'] )
 
-    assert model.adjacencies(10) == [3, 11, 17]
-    assert model.directions(10) == [(0.0, 1.0), (1.0, 0.0), (0.0, -1.0)]
-    assert model.clockDirections(10) == [12, 3, 6]
+    town.removeProspect(23)
 
-    print( model.neighbours(10) )
-    assert model.neighbours(10) == [(3, (0.0, 1.0), 12), (11, (1.0, 0.0), 3), (17,  (0.0, -1.0), 6)]
+    pablo.drawLand(town)
+    pablo.flip()
+
+    assert( town.prospects() == [11, 34] )
+    assert( [ str(u) for u in town.tile(23).units() ] == [] )
+
+    assert( open( "shot-test.png", mode='rb' ).read()
+        == open( "tests/refs/41.salesrun-town-01.png", mode='rb' ).read() )
+
+def test_slr_seller():
+    town= slr.Town( "SalesTown" )
+    town.initialize( tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ) )
+
+    town.popProspect(11)
+    town.popProspect(23)
+    town.popProspect(34)
+
+    pablo= tild.artist.openPNG("shot-test.png", 1600, 1200)
+    pablo.fit(town)
+    pablo.drawLand(town)
+    pablo.flip()
+
+    iTeam= town.createTeam([1, 1, 29])
+
+    pablo.drawLand(town)
+    pablo.flip()
+
+    assert iTeam == 1
+    assert town.interface(iTeam).numberOfUnits() == 3
+    assert town.interface(iTeam).selectors() == [(1, 1), (1, 2), (29, 1)]
+    assert type( town.agentUnit(iTeam, 1) ) == slr.Seller
+    assert type( town.agentUnit(iTeam, 2) ) == slr.Seller
+
+    assert( [ str(u)[:7] for u in town.tile(1).units() ]  == ['S-1 1-0', 'S-2 1-0'] )
+    assert( [ str(u)[:7] for u in town.tile(29).units() ] == ['S-3 1-0'] )
+
+    assert( open( "shot-test.png", mode='rb' ).read()
+        == open( "tests/refs/41.salesrun-town-03.png", mode='rb' ).read() )
+
+    mosaic= town.mosaic()
+    print( f">>> {mosaic.neighbours(10)}" )
+
+    assert mosaic.adjacencies(10) == [3, 11, 17]
+    assert mosaic.clockDirections(10) == [12, 3, 6]
     
-    assert model.completeClock(10) == [10,
-                             10, 10, 11, 10, 10, 17,
-                             10, 10, 10, 10, 10,  3 ]
-    
-    assert model.clockPosition(10, 0) == 10
-    assert model.clockPosition(10, 12) == 3
-    assert model.clockPosition(10, 6) == 17
-    assert model.clockPosition(10, 3) == 11
-    assert model.clockPosition(10, 9) == 10
+    assert mosaic.clockPosition(10, 0) == 10
+    assert mosaic.clockPosition(10, 12) == 3
+    assert mosaic.clockPosition(10, 6) == 17
+    assert mosaic.clockPosition(10, 3) == 11
+    assert mosaic.clockPosition(10, 9) == 10
 
-def test_slr_withSeller():
-    # Game MoveIt:
-    land= slr.Town( "Testland", tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ), numberOfActors=2 )
-    tabletop= land.mosaic()
+def test_slr_acting():
+    town= slr.Town( "SalesTown" )
+    town.initialize( tild.Mosaic().initGrid( refMatrix, 0.9, 0.1 ) )
+
+    town.popProspect(11)
+    town.popProspect(23)
+    town.popProspect(34)
+    iTeam= town.createTeam([1, 1])
+    
+    pablo= tild.artist.openPNG("shot-test.png", 1600, 1200)
+    pablo.fit(town)
+    pablo.drawLand(town)
+    pablo.flip()
+
+    assert False
 
     """
     assert land.popSimpleActor(tild.Agent(), 1)  == 1

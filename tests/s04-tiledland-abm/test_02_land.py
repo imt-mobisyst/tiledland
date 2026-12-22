@@ -50,10 +50,10 @@ def test_fast_land_first():
     listOfUnits= tild.listOfDefaultUnits(4)
     
     actorId= land.appendAgent( tild.Agent() )
-    selector= land.agentAddUnit( actorId, 3, listOfUnits[1].copy() )
+    unitId= land.agentAddUnit( actorId, 3, listOfUnits[1].copy() )
     
     assert actorId == 2
-    assert selector == (3, 1)
+    assert unitId == 1
 
     tild.drawMosaic( land.mosaic(), "shot-test.png", 800, 600 )
     tild.drawMosaic( land.mosaic(), "shot-test.svg", 800, 600 )
